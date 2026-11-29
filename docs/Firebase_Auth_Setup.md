@@ -1,5 +1,7 @@
 # Firebase Auth integration handoff
 
+November 29 update: an installed Android 17/API 37 integration test passed live registration, sign-out, invalid/valid login, forced token refresh and cleanup. It uses Flutter's test text-input channel. Three live-IME attempts failed to retain the corrected password in the retry field; manual keyboard/autofill behavior remains unresolved, along with restart persistence, Google sign-in and reset delivery. See Increment_10_Status.md for actual failed-first/final evidence and scope.
+
 November 28 update: the account page now supports email registration through RegistrationService and the SDK's createUserWithEmailAndPassword method. It validates new-password length and confirmation, preserves existing sign-in policy, and continues to rely on auth events for Profile identity. The registration form/adapter are verified with explicit local test doubles; installed-device signup/login/persistence and Google sign-in remain open.
 
 November 27 update: email/password activation is deployed to the dedicated project. A guarded live REST smoke check passed password-boundary, account creation, denied/valid login, refresh and deletion checks, with disposable-account cleanup confirmed. No APK login or native persistence claim follows from this REST result. Registration UI, Google provider/flow, real reset delivery and installed-device verification remain open.

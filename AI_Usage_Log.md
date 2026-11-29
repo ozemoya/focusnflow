@@ -1,5 +1,11 @@
 # AI usage log
 
+## November 29 2026 — Native account integration evidence
+
+Codex assisted with issue 8: an explicitly opted-in native integration test, dedicated emulator startup and targeted disposable-account cleanup. Accepted: asserting the project/existing-session boundary, using random in-memory fictional credentials and distinguishing installed SDK behavior from test-input behavior. Rejected: wiping emulator data, replacing an existing account, broad cleanup or counting a mock keyboard as manual OS-keyboard proof.
+
+Actual results: cold boot resolved initial emulator ADB authorization after reconnect/server restart failed; a transient image lock was resolved only after task processes exited. The debug APK built/installed. Three native attempts exposed corrected-password input not sticking with the live IME; input-settlement changes and a speculative feedback-slot change did not solve it. The app change was reverted. With Flutter's test input channel, the installed form/native Firebase lifecycle test passed, including cleanup. All earlier attempts also ran targeted cleanup. The 36 unit/widget tests passed. Real keyboard retry, restart persistence, Google sign-in and reset delivery remain unverified; no student learning or teammate contribution is inferred.
+
 ## November 28 2026 — Registration flow
 
 Codex assisted with issue 7: the registration contract/SDK method, new-account validation, confirmation/mode UI and ten unit/widget checks. Used the official Firebase Flutter password-authentication guide linked in docs/Increment_09_Status.md. Accepted: separating new-account policy from existing sign-in, preserving password content and relying on auth events for identity. Rejected: interpreting a returned form result as a verified session or treating local stubs as native/cloud signup proof.

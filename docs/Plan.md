@@ -18,3 +18,5 @@ These are work windows, not a scheduled automation or completed milestones. Keep
 November 26 checkpoint: cloud foundation is partial. Project/Android registration, local rules, SDK adapter and startup/session UI are implemented; real provider activation, registration/social flow, installed-device persistence and Firestore integration remain open. Finish account verification before authenticated rooms/groups. Carry this work into the next increment rather than claiming the Nov 23–26 phase complete.
 
 November 27 checkpoint: email/password is now enabled and a disposable live REST lifecycle check passed with cleanup. Native account registration/login/persistence, Google flow and Firestore integration remain open; REST evidence does not complete the device/account phase.
+
+November 29 checkpoint: native email form/SDK lifecycle passed on one installed emulator using test-channel input. Manual keyboard retry failed to retain replacement text in earlier attempts and remains an open verification item. Restart persistence, Google flow and Firestore integration are still open; the account phase remains partial.
