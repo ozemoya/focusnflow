@@ -1,5 +1,13 @@
 # AI usage log
 
+## November 30 2026 — Native process-restoration evidence
+
+Codex assisted with issue 9: opted-in two-phase native tests and private expected-identity capture/targeted cleanup helpers. Accepted: storing only fictional UID/email expectations, retaining app data and verifying no process remained before restoration. Rejected: copying passwords/tokens, treating an automatically uninstalled APK as an ordinary restart, or broad account deletion. Referenced Firebase's official persistence guidance, the installed Flutter test runner and documented exact-account deletion API.
+
+Failed-first evidence: default integration-test uninstall invalidated the first attempt; a retained-APK attempt still lost its temporary expectation file. Moved expectations to a private host record. Restoration/refresh then passed but client deletion required recent login after the debugging delay. Separated SDK sign-out from owner-authorized exact-probe cleanup instead of retaining a password to bypass that boundary.
+
+Final fresh seed and restore runs each passed. The same native identity/Profile and live refresh survived process termination plus retained-data APK replacement; targeted cleanup confirmed absence for all three probes created by this run. Cleanup opt-in and private output-path guards were checked. Manual keyboard retry, Google flow, other project features and instructor approval remain unverified. No student learning, teammate work or metrics were fabricated.
+
 ## November 29 2026 — Native account integration evidence
 
 Codex assisted with issue 8: an explicitly opted-in native integration test, dedicated emulator startup and targeted disposable-account cleanup. Accepted: asserting the project/existing-session boundary, using random in-memory fictional credentials and distinguishing installed SDK behavior from test-input behavior. Rejected: wiping emulator data, replacing an existing account, broad cleanup or counting a mock keyboard as manual OS-keyboard proof.
