@@ -101,4 +101,22 @@ void main() {
       expect(a.workloadSpread(windows), lessThan(b.workloadSpread(windows)));
     },
   );
+  test(
+    'spread includes unscheduled days crossed by an availability window',
+    () {
+      const midnight = 1800057600000;
+      final first = (midnight ~/ day) * day;
+      final p = StudyPlan(
+        [StudyBlock('a', first + 23 * 60 * m, first + day)],
+        const {},
+        const [],
+      );
+      expect(
+        p.workloadSpread([
+          TimeWindow(first + 23 * 60 * m, first + day + 60 * m),
+        ]),
+        30,
+      );
+    },
+  );
 }

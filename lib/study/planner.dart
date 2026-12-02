@@ -31,7 +31,19 @@ class StudyPlan {
   int get uncoveredMinutes => uncovered.values.fold(0, (a, b) => a + b);
   int get deadlineMisses => uncovered.values.where((n) => n > 0).length;
   double workloadSpread(List<TimeWindow> windows) {
-    final days = <int, int>{for (final w in windows) w.start ~/ 86400000: 0};
+    if (windows.any((w) => w.end <= w.start || w.end - w.start > 86400000)) {
+      throw ArgumentError('Use free-time windows of at most 24 hours.');
+    }
+    final days = <int, int>{};
+    for (final window in windows) {
+      for (
+        var day = window.start ~/ 86400000;
+        day <= (window.end - 1) ~/ 86400000;
+        day++
+      ) {
+        days[day] = 0;
+      }
+    }
     for (final b in blocks) {
       final day = b.start ~/ 86400000;
       days[day] = (days[day] ?? 0) + (b.end - b.start) ~/ 60000;
@@ -72,6 +84,9 @@ StudyPlan buildStudyPlan(
   }
   if ([...windows, ...commitments].any((w) => w.end <= w.start)) {
     throw ArgumentError('Each interval must end after it starts.');
+  }
+  if (windows.any((w) => w.end - w.start > 86400000)) {
+    throw ArgumentError('Use free-time windows of at most 24 hours.');
   }
   final slots = <int>{};
   final ceiling = now + 14 * 86400000;

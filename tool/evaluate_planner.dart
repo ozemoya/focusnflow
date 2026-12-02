@@ -43,8 +43,8 @@ void main() {
     },
     {
       'name': 'equal deadlines',
-      'tasks': [task('a', 90, now + 2 * d, 1), task('b', 90, now + 2 * d, 3)],
-      'windows': normal,
+      'tasks': [task('a', 60, now + 2 * d, 1), task('b', 60, now + 2 * d, 3)],
+      'windows': [TimeWindow(now, now+60*m),TimeWindow(now+d, now+d+60*m)],
     },
     {
       'name': 'expired deadline',
