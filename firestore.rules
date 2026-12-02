@@ -27,6 +27,46 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    function signedIn() { return request.auth != null; }
+    function member(groupId) {
+      return signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
+    }
+    match /rooms/{roomId} { allow read: if signedIn(); allow write: if false; }
+    match /groupCatalog/{groupId} { allow read: if signedIn(); allow write: if false; }
+    match /groups/{groupId} {
+      allow read: if member(groupId);
+      allow write: if false;
+      match /{collection}/{record} {
+        allow read: if member(groupId) && collection in ['messages', 'sessions', 'timers'];
+        allow write: if false;
+      }
+    }
+    match /calendars/{uid} { allow read: if owns(uid); allow write: if false; }
+    match /inboxes/{uid}/items/{item} { allow read: if owns(uid); allow write: if false; }
+    match /devices/{uid}/tokens/{tokenId} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['token', 'updatedAt'])
+        && request.resource.data.token is string && request.resource.data.token.size() < 4096
+        && request.resource.data.updatedAt == request.time;
+    }
+    match /studyData/{uid}/tasks/{task} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['title', 'minutes', 'priority', 'deadline'])
+        && request.resource.data.title is string && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 80
+        && request.resource.data.minutes is int && request.resource.data.minutes >= 1 && request.resource.data.minutes <= 480
+        && request.resource.data.priority is int && request.resource.data.priority >= 1 && request.resource.data.priority <= 3
+        && request.resource.data.deadline is int;
+    }
+    match /studyData/{uid}/availability/{window} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['start', 'end'])
+        && request.resource.data.start is int && request.resource.data.end is int
+        && request.resource.data.end > request.resource.data.start
+        && request.resource.data.end - request.resource.data.start <= 86400000;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

@@ -53,3 +53,5 @@ app.*.map.json
 /android/.kotlin/
 *-debug.log
 /security/node_modules/
+/functions/node_modules/
+/functions/.env*

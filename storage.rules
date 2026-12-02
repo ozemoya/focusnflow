@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function member(groupId) {
+      return request.auth != null && request.auth.uid in firestore.get(/databases/(default)/documents/groups/$(groupId)).data.memberIds;
+    }
+    match /groupImages/{groupId}/{uid}/{imageId} {
+      allow read: if member(groupId);
+      allow create, update: if member(groupId) && request.auth.uid == uid
+        && request.resource.size > 0 && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png)');
+      allow delete: if member(groupId) && request.auth.uid == uid;
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}

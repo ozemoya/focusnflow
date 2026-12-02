@@ -77,7 +77,7 @@ test('missing fields, wrong preference types and client timestamps are rejected'
 
 test('unimplemented collections and nested profile records remain denied', async () => {
   const store = db();
-  for (const path of ['rooms/demo', 'groups/demo', 'sessions/demo', 'profiles/alice/private/demo']) {
+  for (const path of ['groups/demo', 'sessions/demo', 'profiles/alice/private/demo']) {
     await assertFails(getDoc(doc(store, path)));
     await assertFails(setDoc(doc(store, path), { owner: 'alice' }));
   }

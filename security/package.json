@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "firebase emulators:exec --config ../firebase.json --project demo-focusnflow --only firestore \"node --test profiles.test.mjs\""
+    "test": "firebase emulators:exec --config ../firebase.json --project demo-focusnflow --only firestore \"node --test --test-concurrency=1 profiles.test.mjs workspace.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
