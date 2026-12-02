@@ -13,4 +13,4 @@ Target 23 minutes total; all allocations are tentative and must be rehearsed wit
 
 FOC-U1 and FOC-U2 are the required undergraduate topic IDs. Myles's proposed lifecycle question is UG-03 (widget -> state -> Firestore -> UI). Eziz's is UG-05 (normal and edge tests with expected/actual evidence). Final assignments depend on actual completed or materially verified work. Add the final slide number, recording timestamp, code/commit link and test result when they exist.
 
-Final iCollege entries: accessible repository URL and direct video URL. README must link the PowerPoint and tested APK. No video/deck/APK exists yet. Do not claim a test or presenter result before it occurs.
+Final iCollege entries: accessible repository URL and direct video URL. README must link the PowerPoint and tested APK. A 23-slide review deck with speaker notes, questions-only working Word document, technical report and release review APK are prepared locally; see Completion_Status.md for verification and pending production setup. No video exists yet. Do not claim a test or presenter result before it occurs.

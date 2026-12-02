@@ -1,6 +1,6 @@
 # Requirements and acceptance plan
 
-All rows are planned, not passing test claims. For each implementation record the issue, owner, code commit/PR, test command, actual result, and demo timestamp. Preserve failed-first evidence and corrections.
+The rows define acceptance targets, not blanket passing claims. Current implemented/verified/pending distinctions are in [Completion_Status.md](Completion_Status.md). For each implementation record the issue, owner, code commit/PR, test command, actual result, and demo timestamp. Preserve failed-first evidence and corrections.
 
 | ID | Feature | Acceptance and failure evidence |
 | --- | --- | --- |
@@ -22,4 +22,4 @@ All rows are planned, not passing test claims. For each implementation record th
 
 Every Must-Solve Challenge gets a decision record comparing two approaches, normal and boundary/failure tests, and permission/concurrency/network recovery where relevant. See proposal for the four initial decisions. Graduate extensions are out of scope for this undergraduate team.
 
-Partial R01 evidence: [increment 12](Increment_12_Status.md) adds owner-only persisted display name/reminder preference and deployed access checks. Google sign-in, native editor verification, courses and availability remain open; this does not complete R01 or the realtime Firestore requirement.
+Partial R01 evidence: [increment 12](Increment_12_Status.md) adds owner-only persisted display name/reminder preference and deployed access checks. Google sign-in remains open; native editor/course CRUD and server availability now have separate local verification in Native_Workspace_Verification.md and Backend_Verification.md; this does not complete R01 or the realtime Firestore requirement.

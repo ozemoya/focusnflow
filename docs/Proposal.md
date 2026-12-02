@@ -1,5 +1,7 @@
 # FocusNFlow proposal draft
 
+Historical proposal snapshot. Current collection names, bounded membership model, controls and verification are documented in [Implementation_Decisions.md](Implementation_Decisions.md) and [Completion_Status.md](Completion_Status.md); the original submitted Word copy is preserved.
+
 Myles Miller (@ozemoya) and Eziz Bagshiyev (@ezizbagshiyev), undergraduate track. Prepared November 19, 2026. Draft for team review; responsibilities below are proposed, not completed contributions.
 
 ## Problem and audience

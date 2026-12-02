@@ -1,53 +1,76 @@
 # FocusNFlow
 
-Campus study organizer for Project 2, undergraduate track.
+A campus study organizer built with Flutter and Firebase. Myles Miller (@ozemoya) and Eziz Bagshiyev (@ezizbagshiyev) are the undergraduate team. Implementation assistance and verification limits are recorded in [AI_Usage_Log.md](AI_Usage_Log.md); assigned roles are not claims of completed teammate work.
 
-Team: Myles Miller (@ozemoya) and Eziz Bagshiyev (@ezizbagshiyev). Role assignments in the proposal are proposed responsibilities, not completed contributions.
+## Features
 
-## Current status
+- Six illustrated destinations: Today, Rooms, Groups, Plan, Focus and Profile, using cream surfaces, forest-green controls and warm-brown timer panels.
+- Email accounts and private profile/course preferences, with validation, request locking and session-aware state.
+- Room search, capacity/amenity filters and explicit fresh, stale, unknown and offline occupancy. All current room records/reports are synthetic demonstration data, not campus sensor measurements.
+- Capacity-protected circles, member-only chat, stable message retry IDs, deletion tombstones and owner removal.
+- Private availability, session proposals/revisions, transactional acceptance conflicts across participants, and shared timers with server anchors, revisions and idempotent commands.
+- A bounded local study helper compared with deadline-first on twelve fixed scenarios, with explicit uncovered work and measured limitations.
+- Member-only image upload/download controls and prepared notification/configuration/diagnostic integrations.
 
-Six illustrated study-feature previews with Firebase account integration in progress. Android startup initializes Firebase and injects the SDK account service; Profile listens to account-state events and exposes sign-out. Email/password authentication is verified through live REST and installed Android integration tests. Same-account restoration across process termination and a retained-data APK update now passes on one emulator. Manual keyboard/autofill retry is **not verified yet**. Study scheduling, shared timers, notifications, evaluation and release artifacts remain pending. The app never presents fictional cloud records as real results.
+## Readiness
 
-Profile → Account & courses opens the sign-in/reset form when account state is known and signed out. It offers email registration with password confirmation and a six-character minimum for new accounts. Existing-account sign-in rules remain unchanged. Validation, request locking and error recovery are tested locally; native SDK registration/login/logout passed on one emulator with test-channel input. Authentication state comes from SDK events rather than the form's route result. Startup/stream failures leave the account unavailable. Google sign-in and manual keyboard retry remain open. See [native account-flow evidence](docs/Increment_10_Status.md) and [process-restoration evidence](docs/Increment_11_Status.md).
+The app code and local collaboration flow are implemented. This is a review build, not a claim that every required production service is verified. See [current completion matrix](docs/Completion_Status.md).
 
-The Firebase foundation includes deployed owner-only profile rules and a supporting Study profile editor for signed-in accounts. Display name and the reminder preference are saved through Firestore; notifications are not connected. Seven local rules checks and seven live JavaScript SDK checks passed, including cross-account denial and cleanup. The native editor has not yet been exercised end to end on an installed device. See [profile evidence](docs/Increment_12_Status.md) and [security setup](security/README.md).
+| Service | Actual evidence / remaining work |
+| --- | --- |
+| Authentication | Email lifecycle/restoration previously checked live and on Android. Google code exists; provider/OAuth setup and interactive verification remain open. |
+| Firestore | Owner profile rules and production room/catalog rules deployed; profile live checks passed. Collaboration transactions and permissions pass local emulators. |
+| Storage | Private image access, MIME and size checks pass the Storage emulator; production bucket setup awaits billing approval. |
+| Cloud Functions | Authenticated commands and two Firestore triggers pass emulators. Production deployment awaits billing approval. |
+| FCM | Permission/token/open handling implemented, trigger inbox fallback verified locally; real device push delivery remains unverified. |
+| Remote Config | Helper parameter published in the dedicated project, SDK fetch/default code implemented; visible live-toggle proof remains open. |
+| Analytics | Optional fixed feature events implemented; console events/funnel evidence remains open. |
+| Crashlytics | Native plugin, optional error hooks and gated debug crash control implemented; real symbolicated crash/console evidence remains open. |
 
-The official Firebase Auth adapter implements email sign-in, reset, account-state events and sign-out. Installed integration APKs passed controlled live-account and process-restoration checks on one Android emulator. This is separate from unit stubs and does not prove manual keyboard input, device reboot/data clearing or reset delivery. See [integration handoff](docs/Firebase_Auth_Setup.md).
+Billing was checked December 2 and is disabled. No paid plan or billing linkage was enabled. Production collaboration depends on the pending function deployment. The original proposal was submitted November 20; instructor approval has not been confirmed. The course domain currently fails DNS resolution, so presentation prompt paraphrases must be checked against the official page when available.
 
-The dedicated `focusnflow-myles-eziz` Firebase project and Android app are registered, with FlutterFire-generated Android configuration. No billing account was linked by this setup. The email/password provider is deployed; a live REST check verified weak-password rejection, account creation, wrong-password denial, correct login, token refresh and account cleanup. Native account-flow evidence is recorded separately in increment 10. Default constructor injection used by preview tests still selects the unconfigured service; Android main selects the real service after successful initialization.
+## Review downloads
 
-## Proposal and design
+- [Install-tested review APK](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-02/FocusNFlow_Review.apk)
+- [PowerPoint with speaker notes](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-02/FocusNFlow_Presentation_Review.pptx)
+- [All public review release assets](https://github.com/ozemoya/focusnflow/releases/tag/review-2026-12-02)
 
-- [Proposal draft](docs/Proposal.md)
-- [Word proposal draft](docs/FocusNFlow_Proposal_Draft.docx)
-- [Six screen wireframes](design/wireframes.svg)
-- [Requirements and acceptance criteria](docs/Requirements.md)
-- [Architecture and security plan](docs/Architecture.md)
-- [Dated task plan](docs/Plan.md)
-- [Presentation and ownership plan](docs/Presentation.md)
-- [AI transparency log](AI_Usage_Log.md)
+These are prerelease review files. Production collaboration setup and the real recording remain pending. APK hash/install scope: [Release_Verification.md](docs/Release_Verification.md).
 
-Proposal due November 22, 2026 at 11:59 PM; final due December 13, 2026 at 11:59 PM, course local time. The proposal was submitted to Project 02 - Proposal on November 20, 2026 at 1:30 PM course time. The user-supplied signed team statement was included privately in iCollege. Instructor approval has not yet been confirmed.
+## Review documents
 
-## Run the preview
+- [23-slide presentation with speaker notes](docs/FocusNFlow_Presentation_Review.pptx) · [PDF preview](docs/FocusNFlow_Presentation_Review.pdf)
+- [Questions-only Word review copy](docs/FocusNFlow_Questions_Only_Review.docx) · [PDF preview](docs/FocusNFlow_Questions_Only_Review.pdf)
+- [Technical report](docs/FocusNFlow_Technical_Report_Review.docx) · [PDF preview](docs/FocusNFlow_Technical_Report_Review.pdf)
+- [Proposal](docs/FocusNFlow_Proposal_Draft.docx), [requirements](docs/Requirements.md), [architecture](docs/Architecture.md), [plan](docs/Plan.md)
+- [Backend checks](docs/Backend_Verification.md), [helper analysis](docs/Helper_Evaluation.md), [exact evaluation JSON](docs/Planner_Evaluation.json)
 
-Install Flutter, run `flutter pub get`, then `flutter run`. Use `flutter test` and `flutter analyze` for the current checks. Firebase client configuration contains public application identifiers, as described in the [official setup guide](https://firebase.google.com/docs/flutter/setup). No server credentials, passwords, private keys or external API secrets belong in this repository.
+The deck targets a rehearsed 23-minute walkthrough; no recording or runtime is claimed. Both members must present their actual owned evidence. No peer feedback, teammate learning, signature, video link or final submission has been invented. The signed statement remains private and is not stored in this public repository.
 
-## Product direction
+## Run and verify
 
-Find a study room, coordinate a course group, schedule a conflict-free session, and share a timer across devices. Room occupancy in the initial course demonstration will use explicitly labeled synthetic service events, not claims about live campus sensors. The study helper will compare a bounded availability-aware heuristic against deadline-first ordering using fixed synthetic scenarios. No evaluation outcome is claimed before it is measured.
+Use the pinned versions in pubspec.lock and the npm lockfiles. Flutter/Dart and Android setup are required; the functions deployment runtime is Node 22 (local emulator verification used host Node 24).
 
-## Final delivery targets
+```text
+flutter pub get
+flutter analyze
+flutter test
+npm ci --prefix functions
+npm test --prefix functions
+cd security
+npm ci
+npm test
+node_modules/.bin/firebase emulators:exec --config ../firebase.json --project demo-focusnflow --only auth,firestore,functions,storage "node workspace-smoke.mjs"
+```
 
-The final README will link a tested APK, PowerPoint deck, and accessible 20–25 minute video. Both required topic questions FOC-U1 and FOC-U2, plus an owned lifecycle question for each presenter, must have working behavior, attributable history, and reproducible evidence. The final app must integrate Auth, Firestore, Storage, FCM, Cloud Functions, Remote Config, Analytics, and Crashlytics. App Check is optional.
+The smoke test uses only local Auth/Firestore/Functions/Storage emulators with fictional accounts. It refuses a non-demo project. It is separate from explicitly opted-in live checks. Native tests live in integration_test; workspace_device_test requires EMULATOR_WORKSPACE_TEST=true and local services reachable at 10.0.2.2. paired_timer_test runs seed on one emulator, pause on a second, then observe on the first using PAIRED_TIMER_PHASE. Never redirect these fixtures to production.
 
-## Visual preview
+The normal Android app initializes the dedicated Firebase project. `--dart-define=USE_FIREBASE_EMULATORS=true` is only for a deliberately prepared local environment and is not the release default. Do not enable billing, deploy paid services or publish private records without authorization.
 
-The six layouts now follow the supplied illustrated reference: cream surfaces, forest-green controls, warm brown focus panels and native vector study scenes. The overview uses actual Flutter renders; it is not an editable Figma design.
+## Screens and evidence
 
-![Six-screen preview](design/wireframes.png)
+![Current native six-screen overview](design/wireframes.png)
 
-Local preview controls include the room-category chips, focus duration, text-size slider, reminders toggle and bookmark state. They do not create memberships, confirm occupancy, send notifications or start a cloud timer. All 45 Flutter tests pass, including registration boundaries, confirmation, pending requests and backend failures alongside the previous navigation/account/session checks. Narrow-screen navigation with enlarged text is covered. The overview shows the unconfigured preview state; Profile's email, checking/error text and sign-out control vary with verified account events. Registration is a supporting account flow; all six primary screen roles remain. Static analysis reports no issues.
+The overview is made from actual installed Android captures using fictional emulator data; it is not an editable Figma file. Supporting [shared timer capture](design/native-dec02/shared-timer.png) and [profile editor capture](design/native-dec02/profile-editor.png) show connected local SDK behavior. The static overview alone is not a cloud verification result.
 
-
-The authenticated Study profile route preserves the six primary screen roles and illustrated theme. Server reads and transactional writes report connection failures; a saved preference does not imply scheduled notifications. Courses, availability and realtime profile synchronization remain pending.
+Firebase application identifiers are public client configuration, not server credentials. Passwords, notification tokens, private keys, signed statements and student IDs must stay out of Git history. Release review builds use the existing local debug signing certificate for course installation; they are not Play Store releases. Final repository/video links, tested APK/deck access and each member's individual iCollege receipt still require verification before final delivery.
