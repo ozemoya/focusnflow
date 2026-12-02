@@ -1,1 +1,64 @@
-{"auth":{"providers":{"emailPassword":true}},"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"host":"127.0.0.1","port":8185},"ui":{"enabled":false},"singleProjectMode":true,"auth":{"host":"127.0.0.1","port":9099},"functions":{"host":"127.0.0.1","port":5001},"storage":{"host":"127.0.0.1","port":9199}},"flutter":{"platforms":{"android":{"default":{"projectId":"focusnflow-myles-eziz","appId":"1:824692412416:android:7480618f32f01b840788e5","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"focusnflow-myles-eziz","configurations":{"android":"1:824692412416:android:7480618f32f01b840788e5"}}}}},"functions":[{"source":"functions","codebase":"study","runtime":"nodejs22"}],"storage":{"rules":"storage.rules"}}
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8185
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true,
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "functions": {
+      "host": "127.0.0.1",
+      "port": 5001
+    },
+    "storage": {
+      "host": "127.0.0.1",
+      "port": 9199
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "focusnflow-myles-eziz",
+          "appId": "1:824692412416:android:7480618f32f01b840788e5",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "focusnflow-myles-eziz",
+          "configurations": {
+            "android": "1:824692412416:android:7480618f32f01b840788e5"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "study",
+      "runtime": "nodejs22"
+    }
+  ],
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "remoteconfig": {
+    "template": "remoteconfig.template.json"
+  }
+}

@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+
+import 'app_services.dart';
+import 'study/workspace.dart';
+import 'study/study_api.dart';
 
 import 'profile/profile_store.dart';
 import 'profile/profile_page.dart';
+import 'profile/courses_page.dart';
 
 import 'ui/study_art.dart';
 import 'auth/sign_in_page.dart';
@@ -18,6 +25,22 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     ).timeout(const Duration(seconds: 15));
+    if (const bool.fromEnvironment('USE_FIREBASE_EMULATORS')) {
+      const host = String.fromEnvironment(
+        'EMULATOR_HOST',
+        defaultValue: '10.0.2.2',
+      );
+      await FirebaseAuth.instance.useAuthEmulator(host, 9099);
+      FirebaseFirestore.instance.useFirestoreEmulator(host, 8185);
+      FirebaseFunctions.instanceFor(region: 'us-east1')
+          .useFunctionsEmulator(host, 5001);
+      await FirebaseStorage.instance.useStorageEmulator(host, 9199);
+    }
+    try {
+      await AppServices.initialize();
+    } catch (_) {
+      /* Optional services do not prevent account startup. */
+    }
     runApp(
       FocusNFlowApp(
         service: FirebaseAccountService(FirebaseAuth.instance),
@@ -40,7 +63,7 @@ const cream = Color(0xfffffdf6),
     brown = Color(0xff825345),
     forest = Color(0xff285742),
     tan = Color(0xffd8ae76),
-    muted = Color(0xff837c72);
+    muted = Color(0xff6f685e);
 const sections = <String, String>{
   'Today': 'A little space to focus.',
   'Rooms': 'Find your kind of quiet.',
@@ -63,6 +86,7 @@ class FocusNFlowApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'FocusNFlow',
+    navigatorKey: AppServices.navigator,
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,
@@ -161,6 +185,15 @@ class _StudyHomeState extends State<StudyHome> {
   final tabs = ['Today', 'Rooms', 'Groups', 'Profile'];
   bool signingOut = false;
   String? signOutError;
+  StudyApi? get studyApi {
+    final store = widget.profileStore;
+    if (store is! FirestoreProfileStore || widget.account == null) return null;
+    return StudyApi(
+      store.db,
+      FirebaseFunctions.instanceFor(app: store.db.app, region: 'us-east1'),
+      widget.account!.uid,
+    );
+  }
 
   Future<void> signOut() async {
     if (signingOut) return;
@@ -179,7 +212,19 @@ class _StudyHomeState extends State<StudyHome> {
     }
   }
 
-  void go(String page) => setState(() => selected = page);
+  void go(String page) {
+    setState(() => selected = page);
+    if (widget.profileStore != null) {
+      AppServices.event(switch (page) {
+        'Rooms' => 'discover_rooms',
+        'Groups' => 'discover_groups',
+        'Focus' => 'open_focus',
+        'Plan' => 'open_planner',
+        _ => 'open_study_home',
+      });
+    }
+  }
+
   TextStyle get heading => const TextStyle(
     fontSize: 23,
     fontWeight: FontWeight.w800,
@@ -688,6 +733,18 @@ class _StudyHomeState extends State<StudyHome> {
         child: Text(signingOut ? 'Signing out…' : 'Sign out'),
       ),
     label('Make yourself at home'),
+    if (studyApi != null)
+      _SoftRow(
+        icon: Icons.school_outlined,
+        title: 'My courses',
+        subtitle: 'Your private course list.',
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => CoursesPage(db: studyApi!.db, uid: studyApi!.uid),
+          ),
+        ),
+      ),
     _SoftRow(
       icon: Icons.person_outline_rounded,
       title: widget.account != null && widget.profileStore != null
@@ -741,13 +798,27 @@ class _StudyHomeState extends State<StudyHome> {
           : 'A spot worth coming back to.',
       onTap: () => setState(() => bookmarked = !bookmarked),
     ),
+    if (widget.account != null && widget.profileStore != null)
+      _SoftRow(
+        icon: Icons.settings_outlined,
+        title: 'Settings & updates',
+        subtitle: 'Notifications, helper settings and optional diagnostics.',
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => ServiceSettings(uid: widget.account!.uid),
+          ),
+        ),
+      ),
     label('A slower kind of progress'),
     ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: const SizedBox(height: 190, child: StudyArt()),
     ),
     note(
-      'This is a design preview. Account preferences and bookmarks are not stored remotely.',
+      widget.profileStore == null
+          ? 'This is a design preview. Account preferences and bookmarks are not stored remotely.'
+          : 'Study profile preferences are saved remotely. Bookmarks remain a local preview.',
     ),
   ];
   @override
@@ -830,7 +901,11 @@ class _StudyHomeState extends State<StudyHome> {
                       child: Text(
                         widget.service is UnconfiguredAccountService
                             ? 'DESIGN PREVIEW · NOT CONNECTED'
-                            : 'STUDY FEATURES · PREVIEW',
+                            : studyApi == null
+                            ? 'SIGN IN TO STUDY TOGETHER'
+                            : AppServices.emulatorMode
+                            ? 'LOCAL DEMONSTRATION'
+                            : 'YOUR STUDY WORKSPACE',
                         style: TextStyle(
                           fontSize: 9,
                           letterSpacing: 1.2,
@@ -843,7 +918,26 @@ class _StudyHomeState extends State<StudyHome> {
                     child: ListView(
                       key: ValueKey(selected),
                       padding: const EdgeInsets.fromLTRB(24, 21, 24, 28),
-                      children: pages[selected]!(),
+                      children: studyApi != null && selected != 'Profile'
+                          ? [
+                              WorkspaceSection(
+                                key: ValueKey(
+                                  '${widget.account!.uid}:$selected',
+                                ),
+                                section: selected,
+                                api: studyApi!,
+                              ),
+                            ]
+                          : widget.profileStore != null && selected != 'Profile'
+                          ? [
+                            Text(sections[selected]!, style: heading),
+                            const SizedBox(height: 18),
+                            ClipRRect(borderRadius: BorderRadius.circular(24), child: SizedBox(height: 220, child: StudyArt(scene: selected == 'Groups' ? 2 : selected == 'Rooms' ? 1 : 0))),
+                            const SizedBox(height: 20),
+                            const Text('Sign in to find rooms, join your circle and save your study plans.'),
+                            FilledButton(onPressed: widget.checkingAccount || widget.accountError != null ? null : () => Navigator.push(context, MaterialPageRoute<Object?>(builder: (_) => SignInPage(service: widget.service))), child: const Text('Sign in to continue')),
+                          ]
+                          : pages[selected]!(),
                     ),
                   ),
                 ],

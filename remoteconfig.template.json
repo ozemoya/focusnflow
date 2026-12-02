@@ -1,0 +1,10 @@
+{
+  "conditions": [],
+  "parameters": {
+    "study_helper_enabled": {
+      "defaultValue": {"value": "true"},
+      "description": "Show the bounded study suggestion alongside deadline-first. False keeps the baseline available.",
+      "valueType": "BOOLEAN"
+    }
+  }
+}

@@ -19,6 +19,10 @@ abstract interface class RegistrationService implements AccountService {
   Future<Account> register(String email, String password);
 }
 
+abstract interface class SocialService implements AccountService {
+  Future<Account> signInWithGoogle();
+}
+
 class AccountFailure implements Exception {
   const AccountFailure(this.message);
 

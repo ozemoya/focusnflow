@@ -46,10 +46,9 @@ test('owned task CRUD boundaries and private availability', async () => {
   await assertFails(updateDoc(ref,{owner:'bob'}));
   await assertFails(getDoc(doc(db('bob'),'studyData/alice/tasks/t')));
   await assertSucceeds(deleteDoc(ref));
-  const window = doc(db('alice'),'studyData/alice/availability/w');
-  await assertSucceeds(setDoc(window,{start:1000,end:2000}));
-  await assertFails(updateDoc(window,{end:999}));
-  await assertFails(getDoc(doc(db('bob'),'studyData/alice/availability/w')));
+  await assertSucceeds(getDoc(doc(db('alice'),'studyWindows/alice')));
+  await assertFails(setDoc(doc(db('alice'),'studyWindows/alice'),{windows:[{start:1000,end:2000}]}));
+  await assertFails(getDoc(doc(db('bob'),'studyWindows/alice')));
 });
 test('device tokens and inbox are private; server inbox cannot be forged', async () => {
   await assertSucceeds(setDoc(doc(db('alice'),'devices/alice/tokens/t'),{token:'fictional',updatedAt:serverTimestamp()}));
@@ -57,4 +56,13 @@ test('device tokens and inbox are private; server inbox cannot be forged', async
   await assertSucceeds(getDoc(doc(db('alice'),'inboxes/alice/items/i')));
   await assertFails(getDoc(doc(db('bob'),'inboxes/alice/items/i')));
   await assertFails(setDoc(doc(db('alice'),'inboxes/alice/items/fake'),{title:'Forged'}));
+});
+test('course CRUD is private and rejects malformed records', async () => {
+  const ref=doc(db('alice'),'studyData/alice/courses/c');
+  await assertSucceeds(setDoc(ref,{code:'CS 1302',title:'Programming'}));
+  await assertSucceeds(updateDoc(ref,{title:'Programming principles'}));
+  await assertFails(getDoc(doc(db('bob'),'studyData/alice/courses/c')));
+  await assertFails(updateDoc(ref,{code:''}));
+  await assertFails(updateDoc(ref,{role:'admin'}));
+  await assertSucceeds(deleteDoc(ref));
 });

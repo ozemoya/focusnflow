@@ -1,0 +1,9 @@
+# Installed Android workspace verification
+
+December 2, 2026. integration_test/workspace_device_test.dart passed on the Pixel 7 Pro Android emulator against local Firebase Auth, Firestore, Functions and Storage emulators. All probe accounts and records are fictional. This is not a production collaboration or manual-keyboard result.
+
+The test creates an authenticated circle, publishes private free time, proposes and accepts a session, and saves a private task/profile through the native SDKs. It then navigates all six primary screens, generates the suggested/baseline plan, edits a profile and verifies server readback, sends a chat message and verifies its record, and starts/pauses the shared timer with server phase verification. Eight actual captures are in design/native-dec02. The overview uses those installed captures and is not an editable Figma artifact.
+
+Failed-first evidence: the first run reached its backend setup but failed to create a hardcoded external-storage screenshot directory. The capture destination was changed to the application's own cache. A subsequent run was stopped during an incomplete unbounded UI wait; the harness now uses bounded frame pumps, and waits for the asynchronous timer control to exist before interacting. The passing run completed all assertions. Retaining the test installation and decoding the host log's actual text encoding allowed the screenshot collector to retrieve the real PNG files. No failed attempt was counted as a pass.
+
+The Flutter test input channel supplies text; this does not close the earlier manual keyboard/autofill verification item. Stream/controller cleanup, authorization boundaries and ordinary/narrow-screen navigation also have separate unit/rules checks. The wider pair of native timer runs is recorded separately once observed; a second client or emulator must not be described as a physical-device test.

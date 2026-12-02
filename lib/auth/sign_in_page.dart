@@ -23,6 +23,22 @@ class _SignInPageState extends State<SignInPage> {
   bool creatingAccount = false;
   bool hidePassword = true;
   String? message;
+  Future<void> google() async {
+    if (busy) return;
+    setState(() {
+      busy = true;
+      message = null;
+    });
+    try {
+      final account = await (widget.service as SocialService)
+          .signInWithGoogle();
+      if (mounted) Navigator.pop(context, account);
+    } on AccountFailure catch (e) {
+      if (mounted) setState(() => message = e.message);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -95,7 +111,7 @@ class _SignInPageState extends State<SignInPage> {
                   ? 'Account setup preview. Firebase sign-in, Google sign-in and registration are not connected yet.'
                   : creatingAccount
                   ? 'Create an email account for your study days.'
-                  : 'Sign in with your email account. Google sign-in is coming next.',
+                  : 'Sign in with your email account or continue with Google.',
             ),
             const SizedBox(height: 24),
             if (message != null) ...[
@@ -191,6 +207,12 @@ class _SignInPageState extends State<SignInPage> {
                       onPressed: busy ? null : () => submit(reset: true),
                       child: const Text('Reset password'),
                     ),
+                    if (widget.service is SocialService)
+                      OutlinedButton.icon(
+                        onPressed: busy ? null : google,
+                        icon: const Icon(Icons.account_circle_outlined),
+                        label: const Text('Continue with Google'),
+                      ),
                     if (widget.service is RegistrationService)
                       TextButton(
                         key: const Key('account-mode'),

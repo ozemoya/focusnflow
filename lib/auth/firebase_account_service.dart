@@ -1,11 +1,38 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import 'account_service.dart';
+import '../app_services.dart';
 
-class FirebaseAccountService implements SessionService, RegistrationService {
+class FirebaseAccountService
+    implements SessionService, RegistrationService, SocialService {
   const FirebaseAccountService(this.auth);
 
   final FirebaseAuth auth;
+  static Future<void>? googleReady;
+
+  @override
+  Future<Account> signInWithGoogle() async {
+    try {
+      await (googleReady ??= GoogleSignIn.instance.initialize());
+      final google = await GoogleSignIn.instance.authenticate();
+      final credential = GoogleAuthProvider.credential(
+        idToken: google.authentication.idToken,
+      );
+      final result = await auth.signInWithCredential(credential);
+      final user = result.user;
+      if (user == null) {
+        throw const AccountFailure('Google sign-in was not confirmed.');
+      }
+      return Account(uid: user.uid, email: user.email ?? '');
+    } on FirebaseAuthException catch (e) {
+      throw AccountFailure(messageFor(e.code));
+    } catch (_) {
+      throw const AccountFailure(
+        'Google sign-in did not finish. You can retry or use email.',
+      );
+    }
+  }
 
   @override
   Future<Account> register(String email, String password) async {
@@ -40,6 +67,7 @@ class FirebaseAccountService implements SessionService, RegistrationService {
   @override
   Future<void> signOut() async {
     try {
+      await AppServices.disconnectDevice();
       await auth.signOut();
     } on FirebaseAuthException catch (error) {
       throw AccountFailure(messageFor(error.code));

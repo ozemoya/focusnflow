@@ -60,13 +60,12 @@ service cloud.firestore {
         && request.resource.data.priority is int && request.resource.data.priority >= 1 && request.resource.data.priority <= 3
         && request.resource.data.deadline is int;
     }
-    match /studyData/{uid}/availability/{window} {
+    match /studyData/{uid}/courses/{course} {
       allow read, delete: if owns(uid);
       allow create, update: if owns(uid)
-        && request.resource.data.keys().hasOnly(['start', 'end'])
-        && request.resource.data.start is int && request.resource.data.end is int
-        && request.resource.data.end > request.resource.data.start
-        && request.resource.data.end - request.resource.data.start <= 86400000;
+        && request.resource.data.keys().hasOnly(['code', 'title'])
+        && request.resource.data.code is string && request.resource.data.code.size() >= 1 && request.resource.data.code.size() <= 30
+        && request.resource.data.title is string && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 80;
     }
     match /{document=**} {
       allow read, write: if false;
