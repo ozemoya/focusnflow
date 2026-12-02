@@ -77,7 +77,9 @@ test('timer uses server anchor, idempotent operations and revision conflicts', a
   const f = fixture(); await group(f); await f.run('bob', {action: 'joinGroup', groupId: 'g'}); await proposal(f, 's');
   await f.run('alice', {action: 'acceptSession', groupId: 'g', sessionId: 's', revision: 0});
   const start = {action: 'timer', groupId: 'g', sessionId: 's', transition: 'start', minutes: 25, revision: 0, operationId: 'start'};
-  await f.run('alice', start); f.tick(10000); await f.run('alice', start);
+  await f.run('alice', start); f.tick(10000);
+  const replay=await f.run('alice', start);
+  assert.equal(replay.serverNow,f.time());
   assert.equal(remaining(f.data.get('groups/g/timers/s'), f.time()), 1490000);
   await assert.rejects(f.run('bob', {...start, transition: 'pause', operationId: 'p'}), code('aborted'));
   await f.run('bob', {...start, transition: 'pause', revision: 1, operationId: 'p'}); f.tick(90000);

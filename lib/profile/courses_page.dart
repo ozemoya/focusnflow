@@ -28,6 +28,7 @@ class _CoursesPageState extends State<CoursesPage> {
 
   Future<void> save() async {
     if (!form.currentState!.validate()) return;
+    FocusScope.of(context).unfocus();
     setState(() => busy = true);
     selected ??= widget.db.collection('unused').doc().id;
     try {
@@ -58,104 +59,109 @@ class _CoursesPageState extends State<CoursesPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('My courses')),
-    body: ListView(
+    body: SingleChildScrollView(
       padding: const EdgeInsets.all(24),
-      children: [
-        const Text(
-          'Private course labels for your study organizer. Only you can read or edit these records.',
-        ),
-        Form(
-          key: form,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: code,
-                enabled: !busy,
-                maxLength: 30,
-                decoration: const InputDecoration(labelText: 'Course code'),
-                validator: (v) => v == null || v.trim().isEmpty
-                    ? 'Enter a course code.'
-                    : null,
-              ),
-              TextFormField(
-                controller: title,
-                enabled: !busy,
-                maxLength: 80,
-                decoration: const InputDecoration(labelText: 'Course title'),
-                validator: (v) =>
-                    v == null || v.trim().isEmpty ? 'Enter a title.' : null,
-              ),
-              FilledButton(
-                onPressed: busy ? null : save,
-                child: Text(selected == null ? 'Add course' : 'Save course'),
-              ),
-              if (selected != null)
-                TextButton(
-                  onPressed: busy
-                      ? null
-                      : () {
-                          setState(() {
-                            selected = null;
-                            code.clear();
-                            title.clear();
-                          });
-                        },
-                  child: const Text('Cancel edit'),
-                ),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Private course labels for your study organizer. Only you can read or edit these records.',
           ),
-        ),
-        if (busy) const LinearProgressIndicator(),
-        if (error != null) Text(error!),
-        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-          stream: stream,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return const Text('Courses unavailable. Sign in and reconnect.');
-            }
-            if (!snapshot.hasData) return const LinearProgressIndicator();
-            if (snapshot.data!.docs.isEmpty) {
-              return const Text('No courses yet.');
-            }
-            return Column(
-              children: snapshot.data!.docs
-                  .map(
-                    (d) => ListTile(
-                      title: Text(d['code'] as String),
-                      subtitle: Text(d['title'] as String),
-                      onTap: busy
-                          ? null
-                          : () => setState(() {
-                              selected = d.id;
-                              code.text = d['code'] as String;
-                              title.text = d['title'] as String;
-                            }),
-                      trailing: IconButton(
-                        tooltip: 'Delete course',
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: busy
+          Form(
+            key: form,
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: code,
+                  enabled: !busy,
+                  maxLength: 30,
+                  decoration: const InputDecoration(labelText: 'Course code'),
+                  validator: (v) => v == null || v.trim().isEmpty
+                      ? 'Enter a course code.'
+                      : null,
+                ),
+                TextFormField(
+                  controller: title,
+                  enabled: !busy,
+                  maxLength: 80,
+                  decoration: const InputDecoration(labelText: 'Course title'),
+                  validator: (v) =>
+                      v == null || v.trim().isEmpty ? 'Enter a title.' : null,
+                ),
+                FilledButton(
+                  onPressed: busy ? null : save,
+                  child: Text(selected == null ? 'Add course' : 'Save course'),
+                ),
+                if (selected != null)
+                  TextButton(
+                    onPressed: busy
+                        ? null
+                        : () {
+                            setState(() {
+                              selected = null;
+                              code.clear();
+                              title.clear();
+                            });
+                          },
+                    child: const Text('Cancel edit'),
+                  ),
+              ],
+            ),
+          ),
+          if (busy) const LinearProgressIndicator(),
+          if (error != null) Text(error!),
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+            stream: stream,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Text(
+                  'Courses unavailable. Sign in and reconnect.',
+                );
+              }
+              if (!snapshot.hasData) return const LinearProgressIndicator();
+              if (snapshot.data!.docs.isEmpty) {
+                return const Text('No courses yet.');
+              }
+              return Column(
+                children: snapshot.data!.docs
+                    .map(
+                      (d) => ListTile(
+                        title: Text(d['code'] as String),
+                        subtitle: Text(d['title'] as String),
+                        onTap: busy
                             ? null
-                            : () async {
-                                try {
-                                  await d.reference.delete().timeout(
-                                    const Duration(seconds: 15),
-                                  );
-                                } catch (_) {
-                                  if (mounted) {
-                                    setState(
-                                      () => error = 'Delete is not confirmed. Reconnect and check the list.',
+                            : () => setState(() {
+                                selected = d.id;
+                                code.text = d['code'] as String;
+                                title.text = d['title'] as String;
+                              }),
+                        trailing: IconButton(
+                          tooltip: 'Delete course',
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: busy
+                              ? null
+                              : () async {
+                                  try {
+                                    await d.reference.delete().timeout(
+                                      const Duration(seconds: 15),
                                     );
+                                  } catch (_) {
+                                    if (mounted) {
+                                      setState(
+                                        () => error = 'Delete is not confirmed. Reconnect and check the list.',
+                                      );
+                                    }
                                   }
-                                }
-                              },
+                                },
+                        ),
                       ),
-                    ),
-                  )
-                  .toList(),
-            );
-          },
-        ),
-      ],
+                    )
+                    .toList(),
+              );
+            },
+          ),
+        ],
+      ),
     ),
   );
 }

@@ -128,6 +128,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
     await tester.tap(find.byKey(const Key('nav-Focus')));
     await tester.pump(const Duration(milliseconds: 700));
+    final focusDeadline = DateTime.now().add(const Duration(seconds: 30));
+    while (find.text('Start together').evaluate().isEmpty &&
+        DateTime.now().isBefore(focusDeadline)) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('A CHAPTER OF FOCUS'), findsOneWidget);
+    expect(find.text('Start together'), findsOneWidget);
     await capture('focus');
     await tester.tap(find.byKey(const Key('tab-Profile')));
     await tester.pump(const Duration(milliseconds: 700));
@@ -148,6 +155,62 @@ void main() {
     await capture('profile-editor');
     AppServices.navigator.currentState!.pop();
     await tester.pump(const Duration(milliseconds: 700));
+    await tester.ensureVisible(find.text('My courses'));
+    await tester.tap(find.text('My courses'));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.enterText(find.byType(TextFormField).at(0), 'CS DEMO');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'Synthetic programming course',
+    );
+    await tester.tap(find.text('Add course'));
+    await tester.pump(const Duration(seconds: 1));
+    final savedCourses = await db
+        .collection('studyData/${user.uid}/courses')
+        .get(const GetOptions(source: Source.server));
+    expect(savedCourses.docs.single['code'], 'CS DEMO');
+    await tester.pump(const Duration(milliseconds: 500));
+    final courseDeadline = DateTime.now().add(const Duration(seconds: 30));
+    while (find.text('CS DEMO').evaluate().isEmpty &&
+        DateTime.now().isBefore(courseDeadline)) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.text('CS DEMO'), findsOneWidget);
+    await tester.ensureVisible(find.text('CS DEMO'));
+    await tester.tap(find.text('CS DEMO'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.ensureVisible(find.byType(TextFormField).at(1));
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'Revised synthetic course',
+    );
+    await tester.tap(find.text('Save course'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+      (await savedCourses.docs.single.reference.get(
+        const GetOptions(source: Source.server),
+      ))['title'],
+      'Revised synthetic course',
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.delete_outline),
+      180,
+      scrollable: find.byType(Scrollable).first,
+      maxScrolls: 20,
+    );
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+      (await db
+              .collection('studyData/${user.uid}/courses')
+              .get(const GetOptions(source: Source.server)))
+          .docs,
+      isEmpty,
+    );
+    AppServices.navigator.currentState!.pop();
+    await tester.pump(const Duration(milliseconds: 700));
+
     AppServices.navigator.currentState!.push(
       MaterialPageRoute<void>(
         builder: (_) => GroupPage(api: api, groupId: groupId),
@@ -155,9 +218,20 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 700));
     final timerDeadline = DateTime.now().add(const Duration(seconds: 30));
-    while (find.text('Start together').evaluate().isEmpty && DateTime.now().isBefore(timerDeadline)) {
+    while (find.text('Start together').evaluate().isEmpty &&
+        DateTime.now().isBefore(timerDeadline)) {
       await tester.pump(const Duration(milliseconds: 200));
     }
+    final confirmedDeadline = DateTime.now().add(const Duration(seconds: 30));
+    final startButton = find.ancestor(
+      of: find.text('Start together'),
+      matching: find.byType(FilledButton),
+    );
+    while (tester.widget<FilledButton>(startButton).onPressed == null &&
+        DateTime.now().isBefore(confirmedDeadline)) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(tester.widget<FilledButton>(startButton).onPressed, isNotNull);
     await tester.ensureVisible(find.text('Start together'));
     await tester.tap(find.text('Start together'));
     await tester.pump(const Duration(seconds: 2));

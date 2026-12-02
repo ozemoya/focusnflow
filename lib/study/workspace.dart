@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'groups.dart';
+import 'focus_panel.dart';
 import 'plan_panel.dart';
 import 'rooms.dart';
 import 'study_api.dart';
@@ -20,21 +21,7 @@ class WorkspaceSection extends StatelessWidget {
         api: api,
         helperEnabled: AppServices.helperEnabled.value,
       ),
-      'Focus' => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            'One session. A shared clock.',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Open your study circle, accept a conflict-free session, then use its shared timer. Every participant sees the same server state. The clock resynchronizes on resume and reconnect.',
-          ),
-          const SizedBox(height: 20),
-          GroupsPanel(api: api),
-        ],
-      ),
+      'Focus' => FocusPanel(api: api),
       _ => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

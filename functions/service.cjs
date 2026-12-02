@@ -135,7 +135,7 @@ function createService(store, clock = Date.now) {
         const op = id(data.operationId), opPath = `${groupPath}/timerOperations/${uid}_${op}`, previous = await tx.get(opPath);
         if (previous) {
           if (previous.sessionId !== sessionId || previous.transition !== data.transition) fail('already-exists', 'Operation ID already used.');
-          return previous.result;
+          return {...previous.result, serverNow: clock()};
         }
         if ((old?.revision ?? 0) !== data.revision) fail('aborted', 'Timer changed. Reload before retrying.');
         const now = clock();
