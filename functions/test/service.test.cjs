@@ -14,7 +14,10 @@ function fixture() {
   }};
   return {data, run: createService(store, () => now), tick: ms => now += ms, time: () => now};
 }
-async function group(f, capacity = 3) { await f.run('alice', {action: 'createGroup', groupId: 'g', name: 'Study', course: 'CS', capacity}); }
+async function group(f, capacity = 3) {
+  await f.run('alice', {action: 'createGroup', groupId: 'g', name: 'Study', course: 'CS', capacity});
+  for (const uid of ['alice','bob']) await f.run(uid, {action:'setAvailability',windows:[{start:f.time(),end:f.time()+86400000}]});
+}
 async function proposal(f, sessionId, start = f.time() + 60000, end = start + 60000) {
   await f.run('alice', {action: 'proposeSession', groupId: 'g', sessionId, title: 'Practice', start, end, participants: ['alice', 'bob']});
 }
@@ -63,6 +66,12 @@ test('invalid intervals, stale revisions and departed participants are rejected'
   await assert.rejects(f.run('alice', {action: 'acceptSession', groupId: 'g', sessionId: 'one', revision: 9}), code('aborted'));
   await f.run('bob', {action: 'leaveGroup', groupId: 'g'});
   await assert.rejects(f.run('alice', {action: 'acceptSession', groupId: 'g', sessionId: 'one', revision: 0}), code('failed-precondition'));
+});
+test('acceptance requires every participant free-time window', async () => {
+  const f=fixture(); await group(f); await f.run('bob',{action:'joinGroup',groupId:'g'}); await proposal(f,'one');
+  await f.run('bob',{action:'setAvailability',windows:[]});
+  await assert.rejects(f.run('alice',{action:'acceptSession',groupId:'g',sessionId:'one',revision:0}),code('failed-precondition'));
+  await assert.rejects(f.run('bob',{action:'setAvailability',windows:[{start:10,end:1}]}),code('invalid-argument'));
 });
 test('timer uses server anchor, idempotent operations and revision conflicts', async () => {
   const f = fixture(); await group(f); await f.run('bob', {action: 'joinGroup', groupId: 'g'}); await proposal(f, 's');

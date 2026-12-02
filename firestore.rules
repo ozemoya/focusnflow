@@ -42,6 +42,7 @@ service cloud.firestore {
       }
     }
     match /calendars/{uid} { allow read: if owns(uid); allow write: if false; }
+    match /studyWindows/{uid} { allow read: if owns(uid); allow write: if false; }
     match /inboxes/{uid}/items/{item} { allow read: if owns(uid); allow write: if false; }
     match /devices/{uid}/tokens/{tokenId} {
       allow read, delete: if owns(uid);

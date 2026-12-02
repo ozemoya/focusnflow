@@ -41,6 +41,7 @@ try {
   await command(alice,{action:'deleteMessage',groupId,messageId:'one'});
   assert.equal((await getDocFromServer(doc(second.db,`groups/${groupId}/messages/one`))).data().deleted,true); checks.push('member chat, retry identity and deleted tombstone');
   const start=Date.now()+3600000,end=start+3600000;
+  for(const c of [alice,second]) await command(c,{action:'setAvailability',windows:[{start:start-60000,end:end+60000}]});
   for(const sessionId of ['s1','s2']) await command(alice,{action:'proposeSession',groupId,sessionId,title:'Synthetic session',start,end,participants:[alice.user.uid,second.user.uid]});
   const accept=await Promise.allSettled(['s1','s2'].map(sessionId=>command(alice,{action:'acceptSession',groupId,sessionId,revision:0})));
   assert.equal(accept.filter(r=>r.status==='fulfilled').length,1);

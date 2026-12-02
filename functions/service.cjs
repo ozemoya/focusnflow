@@ -27,6 +27,15 @@ function createService(store, clock = Date.now) {
     if (!uid) fail('unauthenticated', 'Sign in first.');
     if (!data || typeof data !== 'object') fail('invalid-argument', 'Missing command.');
     const action = data.action;
+    if (action === 'setAvailability') {
+      if (!Array.isArray(data.windows) || data.windows.length > 28) fail('invalid-argument', 'Use at most 28 free-time windows.');
+      const windows = data.windows.map(w => {
+        const start = integer(w.start, 0, clock() + 14 * 86400000, 'free-time start');
+        const end = integer(w.end, start + 60000, start + 86400000, 'free-time end');
+        return {start, end};
+      }).sort((a,b) => a.start - b.start);
+      return store.transaction(async tx => { tx.set(`studyWindows/${uid}`, {windows}); return {saved: true}; });
+    }
     if (action === 'createGroup') {
       const groupId = id(data.groupId);
       const name = text(data.name, 'group name'), course = text(data.course, 'course');
@@ -105,6 +114,8 @@ function createService(store, clock = Date.now) {
         if (action === 'acceptSession' && (old.status !== 'proposed' || old.start <= clock())) fail('failed-precondition', 'Proposal can no longer be accepted.');
         if (action === 'acceptSession' && old.participants.some(p => !group.memberIds.includes(p))) fail('failed-precondition', 'A participant left the group. Revise the proposal.');
         const calendars = await Promise.all(old.participants.map(p => tx.get(`calendars/${p}`)));
+        const availability = action === 'acceptSession' ? await Promise.all(old.participants.map(p => tx.get(`studyWindows/${p}`))) : [];
+        if (action === 'acceptSession' && availability.some(a => !(a?.windows ?? []).some(w => w.start <= old.start && w.end >= old.end))) fail('failed-precondition', 'Every participant must publish a free-time window covering this session.');
         for (let i = 0; i < old.participants.length; i++) {
           let entries = (calendars[i]?.entries ?? []).filter(e => e.end > clock() && !(e.groupId === groupId && e.sessionId === sessionId));
           if (action === 'acceptSession') {

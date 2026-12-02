@@ -36,7 +36,7 @@ async function notify(event, groupId, recipients, title, body, sessionId = '') {
       return true;
     });
     if (!claimed) continue;
-    const tokens = await db.collection(`devices/${uid}/tokens`).limit(5).get();
+    const tokens = await db.collection(`devices/${uid}/tokens`).orderBy('updatedAt', 'desc').limit(5).get();
     if (process.env.FUNCTIONS_EMULATOR === 'true') continue;
     for (const token of tokens.docs) {
       try {
