@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import 'profile/profile_store.dart';
+import 'profile/profile_page.dart';
 
 import 'ui/study_art.dart';
 import 'auth/sign_in_page.dart';
@@ -15,7 +19,13 @@ Future<void> main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     ).timeout(const Duration(seconds: 15));
     runApp(
-      FocusNFlowApp(service: FirebaseAccountService(FirebaseAuth.instance)),
+      FocusNFlowApp(
+        service: FirebaseAccountService(FirebaseAuth.instance),
+        profileStore: FirestoreProfileStore(
+          FirebaseFirestore.instance,
+          FirebaseAuth.instance,
+        ),
+      ),
     );
   } catch (_) {
     runApp(
@@ -45,9 +55,11 @@ class FocusNFlowApp extends StatelessWidget {
     super.key,
     this.service = const UnconfiguredAccountService(),
     this.startupMessage,
+    this.profileStore,
   });
   final SessionService service;
   final String? startupMessage;
+  final ProfileStore? profileStore;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'FocusNFlow',
@@ -71,14 +83,24 @@ class FocusNFlowApp extends StatelessWidget {
         titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
     ),
-    home: AccountHome(service: service, startupMessage: startupMessage),
+    home: AccountHome(
+      service: service,
+      startupMessage: startupMessage,
+      profileStore: profileStore,
+    ),
   );
 }
 
 class AccountHome extends StatefulWidget {
-  const AccountHome({super.key, required this.service, this.startupMessage});
+  const AccountHome({
+    super.key,
+    required this.service,
+    this.startupMessage,
+    this.profileStore,
+  });
   final SessionService service;
   final String? startupMessage;
+  final ProfileStore? profileStore;
 
   @override
   State<AccountHome> createState() => _AccountHomeState();
@@ -100,6 +122,7 @@ class _AccountHomeState extends State<AccountHome> {
     stream: accounts,
     builder: (context, snapshot) => StudyHome(
       service: widget.service,
+      profileStore: widget.profileStore,
       account:
           snapshot.hasError ||
               snapshot.connectionState == ConnectionState.waiting
@@ -120,11 +143,13 @@ class StudyHome extends StatefulWidget {
     this.account,
     this.checkingAccount = false,
     this.accountError,
+    this.profileStore,
   });
   final SessionService service;
   final Account? account;
   final bool checkingAccount;
   final String? accountError;
+  final ProfileStore? profileStore;
   @override
   State<StudyHome> createState() => _StudyHomeState();
 }
@@ -665,16 +690,25 @@ class _StudyHomeState extends State<StudyHome> {
     label('Make yourself at home'),
     _SoftRow(
       icon: Icons.person_outline_rounded,
-      title: 'Account & courses',
+      title: widget.account != null && widget.profileStore != null
+          ? 'Study profile'
+          : 'Account & courses',
       subtitle: 'Keep your study world together.',
       onTap:
           widget.checkingAccount ||
               widget.accountError != null ||
-              widget.account != null
+              (widget.account != null && widget.profileStore == null)
           ? null
           : () => Navigator.of(context).push(
               MaterialPageRoute<Object?>(
-                builder: (_) => SignInPage(service: widget.service),
+                builder: (_) =>
+                    widget.account != null && widget.profileStore != null
+                    ? ProfilePage(
+                        account: widget.account!,
+                        session: widget.service,
+                        store: widget.profileStore!,
+                      )
+                    : SignInPage(service: widget.service),
               ),
             ),
     ),
@@ -684,20 +718,21 @@ class _StudyHomeState extends State<StudyHome> {
       subtitle: 'Share only the free time you choose.',
       onTap: () => go('Plan'),
     ),
-    SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      title: const Text(
-        'Reminder preview',
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+    if (widget.profileStore == null || widget.account == null)
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text(
+          'Reminder preview',
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        ),
+        subtitle: const Text(
+          'Local preference only. No alerts are sent.',
+          style: TextStyle(fontSize: 11, color: muted),
+        ),
+        value: reminders,
+        onChanged: (v) => setState(() => reminders = v),
+        activeThumbColor: forest,
       ),
-      subtitle: const Text(
-        'Local preference only. No alerts are sent.',
-        style: TextStyle(fontSize: 11, color: muted),
-      ),
-      value: reminders,
-      onChanged: (v) => setState(() => reminders = v),
-      activeThumbColor: forest,
-    ),
     _SoftRow(
       icon: Icons.bookmark_border_rounded,
       title: 'Saved places',

@@ -21,3 +21,5 @@ All rows are planned, not passing test claims. For each implementation record th
 | P02 | Release and links | Clean build, tested APK install and core flow; repo/video/deck/APK accessible signed out; no credential leakage. |
 
 Every Must-Solve Challenge gets a decision record comparing two approaches, normal and boundary/failure tests, and permission/concurrency/network recovery where relevant. See proposal for the four initial decisions. Graduate extensions are out of scope for this undergraduate team.
+
+Partial R01 evidence: [increment 12](Increment_12_Status.md) adds owner-only persisted display name/reminder preference and deployed access checks. Google sign-in, native editor verification, courses and availability remain open; this does not complete R01 or the realtime Firestore requirement.

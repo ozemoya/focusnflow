@@ -1,6 +1,6 @@
 # AI usage log
 
-## November 30 2026 — Native process-restoration evidence
+## November 30 2026 â€” Native process-restoration evidence
 
 Codex assisted with issue 9: opted-in two-phase native tests and private expected-identity capture/targeted cleanup helpers. Accepted: storing only fictional UID/email expectations, retaining app data and verifying no process remained before restoration. Rejected: copying passwords/tokens, treating an automatically uninstalled APK as an ordinary restart, or broad account deletion. Referenced Firebase's official persistence guidance, the installed Flutter test runner and documented exact-account deletion API.
 
@@ -8,13 +8,13 @@ Failed-first evidence: default integration-test uninstall invalidated the first 
 
 Final fresh seed and restore runs each passed. The same native identity/Profile and live refresh survived process termination plus retained-data APK replacement; targeted cleanup confirmed absence for all three probes created by this run. Cleanup opt-in and private output-path guards were checked. Manual keyboard retry, Google flow, other project features and instructor approval remain unverified. No student learning, teammate work or metrics were fabricated.
 
-## November 29 2026 — Native account integration evidence
+## November 29 2026 â€” Native account integration evidence
 
 Codex assisted with issue 8: an explicitly opted-in native integration test, dedicated emulator startup and targeted disposable-account cleanup. Accepted: asserting the project/existing-session boundary, using random in-memory fictional credentials and distinguishing installed SDK behavior from test-input behavior. Rejected: wiping emulator data, replacing an existing account, broad cleanup or counting a mock keyboard as manual OS-keyboard proof.
 
 Actual results: cold boot resolved initial emulator ADB authorization after reconnect/server restart failed; a transient image lock was resolved only after task processes exited. The debug APK built/installed. Three native attempts exposed corrected-password input not sticking with the live IME; input-settlement changes and a speculative feedback-slot change did not solve it. The app change was reverted. With Flutter's test input channel, the installed form/native Firebase lifecycle test passed, including cleanup. All earlier attempts also ran targeted cleanup. The 36 unit/widget tests passed. Real keyboard retry, restart persistence, Google sign-in and reset delivery remain unverified; no student learning or teammate contribution is inferred.
 
-## November 28 2026 — Registration flow
+## November 28 2026 â€” Registration flow
 
 Codex assisted with issue 7: the registration contract/SDK method, new-account validation, confirmation/mode UI and ten unit/widget checks. Used the official Firebase Flutter password-authentication guide linked in docs/Increment_09_Status.md. Accepted: separating new-account policy from existing sign-in, preserving password content and relying on auth events for identity. Rejected: interpreting a returned form result as a verified session or treating local stubs as native/cloud signup proof.
 
@@ -22,19 +22,19 @@ Actual checks: the first full run exposed footer visibility and unsettled-scroll
 
 The Android debug APK compiled successfully with the new registration flow; no installation was performed.
 
-## November 27 2026 — Email provider and live cloud check
+## November 27 2026 â€” Email provider and live cloud check
 
 Codex assisted with issue 6: declaring/deploying email/password authentication and writing a separate guarded live REST smoke script. Reviewed the installed official Firebase CLI's auth provider deployment code and Firebase's official REST reference. Accepted: random disposable fictional accounts, in-memory credentials, explicit live-test opt-in and targeted cleanup. Rejected: claiming REST success proves native Flutter login/persistence, sending test reset emails or retaining credentials in logs.
 
 Actual result: deployment succeeded; the final six-check live run passed and confirmed cleanup/deleted-account denial. The initial four-check run also cleaned up its disposable account. The opt-in refusal was verified. No student learning, Eziz contribution, device result, social login or paid-service authorization was invented.
 
-## November 26 2026 — Startup and session state
+## November 26 2026 â€” Startup and session state
 
 Codex assisted with issue 5: Firebase startup/failure fallback, service injection, account-state stream mapping, Profile states and sign-out handling. Consulted official Firebase Flutter auth-state guidance, linked in docs/Increment_07_Status.md. Accepted: deriving identity from SDK events, clearing stale identity while a source changes/fails, and retaining signed-in state after a failed sign-out. Rejected: using the form route result as proof of a session or claiming stub restoration is native persistence evidence.
 
 Actual checks: 26 Flutter tests passed; corrected three brace lints and final analysis was clean. The debug APK compiled. No installed-device login, native persistence, provider activation, learning outcome or teammate contribution was invented. The cloud-foundation work window is recorded as partial rather than completed.
 
-## November 25 2026 — Dedicated Firebase project registration
+## November 25 2026 â€” Dedicated Firebase project registration
 
 Codex used the official authenticated Firebase and FlutterFire CLIs to create the dedicated FocusNFlow project and Android client configuration, based on the [official Flutter setup guide](https://firebase.google.com/docs/flutter/setup). Accepted: isolating the project from prior assignments and retaining demo-only rule tests. Rejected: treating registration as functional sign-in, enabling a paid plan or publishing server credentials.
 
@@ -42,25 +42,25 @@ The first FlutterFire lookup missed the newly created project; after a direct li
 
 Verification: seven Firestore emulator tests passed after the config merge, Flutter analysis found no issues, and the Android debug APK compiled with Google Services configuration. Compilation is not installation, sign-in or persistence proof.
 
-## November 24 2026 — Firebase Auth adapter
+## November 24 2026 â€” Firebase Auth adapter
 
 Codex assisted with issue 3: official SDK dependencies, the email sign-in/reset adapter, safe error mapping, seven SDK-interface tests and the cloud-configuration handoff. Consulted the official Firebase Flutter Auth documentation linked in docs/Firebase_Auth_Setup.md. Accepted: explicit SDK injection and refusing missing identity. Rejected: silently switching the preview to an uninitialized Firebase singleton or treating SDK stubs as live authentication proof.
 
 Actual checks: all 17 Flutter tests passed and the Android debug APK compiled. The first analyzer run found test brace lints and Firebase CLI Dart templates under node_modules; corrected the lints and scoped that external dependency tree out of Flutter analysis. No cloud configuration, paid service, live login, installed APK test, student contribution or learning claim was fabricated.
 
-## November 23 2026 — Profile rules and emulator checks
+## November 23 2026 â€” Profile rules and emulator checks
 
 Codex assisted with issue 2: the initial private-profile schema, deny-by-default Firestore rules and seven emulator tests. Consulted Firebase's official rules-unit-testing and field-access documentation, linked in security/README.md. Accepted: UID-based ownership, allowlisted fields, immutable creation time and server-generated timestamps. Rejected: trusting client roles/owner fields or treating emulator authentication contexts as live sign-in proof.
 
 Actual result: `npm test` ran the local Firestore rules engine with a demo project and passed all seven checks. No cloud resources were provisioned, deployed or billed, and no UI changes were made. Eziz now has verified repository write access; no implementation, learning or review is attributed to him without his own evidence.
 
-## November 22 2026 — Account form foundation
+## November 22 2026 â€” Account form foundation
 
 Codex assisted with issue 1: the account-service interface, supporting sign-in/reset form, local input validation, asynchronous request/error handling and eight account tests. Accepted: separating local form behavior from the eventual Firebase adapter, preserving passwords exactly, neutral reset wording and mounted checks. Rejected: pretending that a successful test double proves cloud authentication, or allowing the unconfigured app to create a fake session. The existing six-screen visual direction is preserved.
 
 Actual checks: the first full suite found an existing lazy-list test failure; scrolling until the duration control is built fixed that test assumption. Final `flutter test` passed all 10 checks and `flutter analyze` found no issues. Firebase, installed-device authentication, Google sign-in and persisted sessions remain unverified. Neither student's learning nor Eziz's work is inferred from these automated checks.
 
-## November 19 2026 — Codex
+## November 19 2026 â€” Codex
 
 User direction: choose an approved Project 2 topic and start a new project, with Eziz Bagshiyev as teammate. Sources: official Project 2 overview, team instructions, presentation questions, and additional requirements.
 
@@ -72,10 +72,16 @@ Verification: official requirement text was read live. Prototype navigation chec
 
 Student follow-up: both members must review the plan, understand their assigned code, independently implement or materially verify owned tasks, and add what they accepted, changed, tested, and learned as development proceeds.
 
-## November 20 2026 — Reference-driven UI increment
+## November 20 2026 â€” Reference-driven UI increment
 
 User supplied a three-screen illustrated reading-app reference and requested that FocusNFlow keep its study-organizer features while adopting that visual direction. Codex assisted with the six screen layouts, cream/forest/terracotta palette, native vector illustrations, navigation, and local-only preview controls. No illustration or screenshot is presented as a real campus occupancy report or a connected Firebase feature.
 
 Changed after review: replaced the generic card list with distinct Today, Rooms, Groups, Plan, Focus, and Profile layouts; kept unavailable/unknown states explicit; captured actual Flutter-rendered screen images rather than fabricated app results. The SVG is now a visual overview containing the rendered screens, not a claim of fully editable Figma layers.
 
 Verification: static analysis was clean before adding the updated tests; both widget checks passed after the restyle. They cover all six destinations, room filter state, duration selection without starting a shared session, and 320-pixel navigation at enlarged text. Each of the six rendered screens was visually inspected. No Android release-build, cloud, or AI-evaluation result is claimed by this UI increment.
+
+## December 1–2, 2026 — Owner-only cloud profile
+
+Codex assisted with the ProfileStore repository, supporting profile editor, injected Firestore service, nine additional validation/UI tests, a live JavaScript rules probe and these status updates. December 2 resumed the uncommitted December 1 slice, checked its saved evidence and reran Flutter tests/static analysis before publishing. This is AI-assisted implementation, not evidence of either student's independent understanding or Eziz's work.
+
+Verified scope and limits are recorded in Increment_12_Status.md: deployed narrow rules, live disposable-record cleanup, 45 Flutter tests, seven local rules checks and debug compilation. The native editor itself has no installed end-to-end evidence. No peer feedback, approval, billing authorization, learning outcomes or evaluation metrics were invented.
