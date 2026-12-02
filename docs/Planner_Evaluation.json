@@ -1,0 +1,203 @@
+{
+  "dataset": "12 fixed synthetic scenarios; no student or peer data",
+  "clockUtc": "2026-12-02T12:00:00.000Z",
+  "meaning": "Incomplete tasks have uncovered work before their deadlines; spread includes days with available windows. No superiority is assumed.",
+  "results": [
+    {
+      "scenario": "feasible",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 45.0,
+        "blocks": 2
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 3
+      }
+    },
+    {
+      "scenario": "tight deadlines",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 30,
+        "dailySpreadMinutes": 30.0,
+        "blocks": 2
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 30,
+        "dailySpreadMinutes": 30.0,
+        "blocks": 2
+      }
+    },
+    {
+      "scenario": "zero availability",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 60,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 0
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 60,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 0
+      }
+    },
+    {
+      "scenario": "overlapping windows",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 60,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 1
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 60,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 1
+      }
+    },
+    {
+      "scenario": "oversized task",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 360,
+        "dailySpreadMinutes": 60.0,
+        "blocks": 1
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 360,
+        "dailySpreadMinutes": 60.0,
+        "blocks": 1
+      }
+    },
+    {
+      "scenario": "equal deadlines",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 30.0,
+        "blocks": 3
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 4
+      }
+    },
+    {
+      "scenario": "expired deadline",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 30,
+        "dailySpreadMinutes": 15.0,
+        "blocks": 1
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 30,
+        "dailySpreadMinutes": 15.0,
+        "blocks": 1
+      }
+    },
+    {
+      "scenario": "missing duration",
+      "baseline": {
+        "invalidInputRejected": true
+      },
+      "candidate": {
+        "invalidInputRejected": true
+      }
+    },
+    {
+      "scenario": "UTC midnight boundary",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 1
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 2
+      }
+    },
+    {
+      "scenario": "accepted commitment",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 60,
+        "dailySpreadMinutes": 30.0,
+        "blocks": 2
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 1,
+        "uncoveredMinutes": 60,
+        "dailySpreadMinutes": 30.0,
+        "blocks": 2
+      }
+    },
+    {
+      "scenario": "workload imbalance",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 60.0,
+        "blocks": 1
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 0,
+        "uncoveredMinutes": 0,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 2
+      }
+    },
+    {
+      "scenario": "infeasible total demand",
+      "baseline": {
+        "conflicts": 0,
+        "incompleteTasks": 2,
+        "uncoveredMinutes": 240,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 2
+      },
+      "candidate": {
+        "conflicts": 0,
+        "incompleteTasks": 2,
+        "uncoveredMinutes": 240,
+        "dailySpreadMinutes": 0.0,
+        "blocks": 2
+      }
+    }
+  ]
+}
