@@ -1,4 +1,4 @@
-# Completion status — December 2, 2026
+# Completion status — December 3, 2026
 
 The user requested completing the remaining project today. This status distinguishes implemented code from verified external behavior. It is not a final-submission receipt.
 
@@ -19,12 +19,16 @@ Production Firestore rules and the Remote Config helper parameter were deployed.
 
 ## Required external completion items
 
-1. Billing approval/setup before deploying Cloud Functions and enabling the required Storage bucket. Production collaboration calls depend on these functions; local emulator results do not complete cloud deployment.
+1. The user explicitly chose to keep billing disabled. Cloud Functions deployment and the required Storage bucket remain incomplete; obtain an instructor-approved alternative if billing stays disabled. Production collaboration calls depend on these functions; local emulator results do not complete cloud deployment.
 2. Configure Google provider/OAuth client and signing fingerprint, then complete an actual interactive sign-in.
-3. Verify real notification permission/delivery/deep link, Remote Config's visible live toggle, Analytics funnel/console events and a symbolicated development Crashlytics crash. No console screenshot is invented.
+3. Verify real notification permission/delivery/deep link, Analytics funnel/console events and a symbolicated development Crashlytics crash. No console screenshot is invented.
 4. Installed workspace and release install/launch checks have passed; retain the two-AVD shared-timer evidence and verify deployed-cloud/device failure recovery.
 5. Obtain real peer feedback/retest and instructor approval status. Neither is assumed.
 6. Eziz must materially implement or verify owned work and record his own commits/explanation. Repository access is verified; no contribution or learning is invented.
 7. Both members rehearse and record the required 20–25 minute presentation, provide the accessible video link, and individually submit to the actual final Dropbox. Proposal Dropbox 4905471 is not assumed to be the final destination.
 
 The original user-supplied signed statement remains private. Do not publish it or student IDs. The original proposal is preserved as a proposal draft unless actual approval is confirmed. Final package/deck/report must be reconciled against the current official page when it is available.
+
+## December 3 evidence reconciliation
+
+The December 2 live native Remote Config runs passed both helper states and removed both disposable Auth accounts. The original remote parameter was restored. See Remote_Config_Verification.md and the actual screenshots. This closes the visible live-toggle check only. Billing remains disabled by explicit user choice. Browser access remains unavailable; Google provider and console-only checks are still open. The published review deck/report have not yet been regenerated for this evidence update.

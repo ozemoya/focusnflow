@@ -20,10 +20,10 @@ The app code and local collaboration flow are implemented. This is a review buil
 | --- | --- |
 | Authentication | Email lifecycle/restoration previously checked live and on Android. Google code exists; provider/OAuth setup and interactive verification remain open. |
 | Firestore | Owner profile rules and production room/catalog rules deployed; profile live checks passed. Collaboration transactions and permissions pass local emulators. |
-| Storage | Private image access, MIME and size checks pass the Storage emulator; production bucket setup awaits billing approval. |
-| Cloud Functions | Authenticated commands and two Firestore triggers pass emulators. Production deployment awaits billing approval. |
+| Storage | Private image access, MIME and size checks pass the Storage emulator; production bucket remains unavailable with billing disabled by user choice. |
+| Cloud Functions | Authenticated commands and two Firestore triggers pass emulators. Production deployment remains blocked with billing disabled by user choice. |
 | FCM | Permission/token/open handling implemented, trigger inbox fallback verified locally; real device push delivery remains unverified. |
-| Remote Config | Helper parameter published in the dedicated project, SDK fetch/default code implemented; visible live-toggle proof remains open. |
+| Remote Config | Live native fetch and visible Plan labels passed with helper false and true; original setting restored. See [verification](docs/Remote_Config_Verification.md). |
 | Analytics | Optional fixed feature events implemented; console events/funnel evidence remains open. |
 | Crashlytics | Native plugin, optional error hooks and gated debug crash control implemented; real symbolicated crash/console evidence remains open. |
 
