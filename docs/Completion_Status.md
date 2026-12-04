@@ -1,6 +1,6 @@
 # Completion status — December 3, 2026
 
-The app has a working no-billing demonstration and substantially expanded verified service evidence. It is **not yet an all-requirements-complete submission**: processed Analytics funnel evidence, the final public package checks and genuine student/recording items below remain open. Billing stays disabled on Spark; no paid services were enabled.
+The app has a working no-billing demonstration and substantially expanded verified service evidence. It is **not yet an all-requirements-complete submission**: processed Analytics funnel evidence, individual ownership and the real recording/video checks below remain open. Billing stays disabled on Spark; no paid services were enabled.
 
 ## Requirement-by-requirement evidence
 
@@ -27,7 +27,7 @@ Google login remains available in the live build on emulator-5554. The connected
 ## Still required before claiming fully complete
 
 1. Verify actual successful custom feature events and processed conversion counts in the saved Analytics funnel. Realtime probe/automatic events alone are insufficient.
-2. Reconcile and publish the current repository, PowerPoint and exact tested APK; verify all final links without owner sign-in. Old December 2 release assets do not represent today's source. The real video URL cannot be checked until recorded/uploaded.
+2. The updated repository, PowerPoint and both exact tested APKs are now public in review-2026-12-03. Unauthenticated downloads returned HTTP 200 and matched local SHA-256 values. The real video URL still needs recording/upload and a signed-out check. December 2 assets are historical.
 3. Uyiosa's actual feedback is now supplied and recorded in Peer_Feedback_Response.md; clearer availability and timer completion are implemented with retest results tracked there. The user confirmed approval to work on this project. No original instructor message or follow-up peer confirmation has been inspected.
 4. Each member must materially implement or verify personally owned work, retain attributable history and explain it. Eziz's contribution/learning is not inferred from repository access or AI-authored materials.
 5. Both members rehearse and record the required 20–25 minute presentation covering FOC-U1, FOC-U2 and each presenter's owned lifecycle question. Use Recording_Readiness.md; it is an outline, not invented first-person testimony.
@@ -38,3 +38,7 @@ The rubric permits console/emulator evidence and disclosed simulations, making t
 ## Verification notes
 
 Initial user changes were preserved. The OAuth JSON matched the prepared patch, so the patch was not reapplied. Tooling access recovered; no SDK or billing upgrade was made. Emulator DNS, a test error-handler override and stale generated release-plugin registration caused failed attempts before corrected passing runs. Google_SignIn_Verification.md retains that chronology. Ignored preview-qa logs contain private probe details and are excluded from the review package.
+
+## Final package verification
+
+Published source checkpoint `d4c8f79` and December 3 prerelease. Repository README, PowerPoint and both APK downloads verified without credentials; hashes matched the exact local artifacts. Final connected APK hash is recorded above. Live release hash is `bd589fd76fdbd60dbf19915f70f6cb2cf9a884ecc495d56b6761ab990cd9f187`; installation over emulator-5554 preserved the real Google session, and cold launch showed YOUR STUDY WORKSPACE. Firestore rule compilation passed and the CLI confirmed the deployed rules already match the current file. A final read-only billing check returned `billingEnabled: false`. No course submission occurred.

@@ -24,3 +24,5 @@ The SDK now uses installation-ID registration, requiring the explicit Android me
 ## Connected workflow verification
 
 The complete native connected workflow passed on December 3 (94 seconds): Remote Config fetch, notification denial and later grant, installation-ID registration, real FCM receipt from both emulated Firestore triggers, background notification tap and a single correct group route. The safe screenshot is `design/notifications/background-tap.png`. Actual successful local-data actions requested Analytics events. This closes the tested Android permission/foreground/background delivery/deep-link paths; it does not claim cloud Function deployment, physical devices or exactly-once push. Private run log: `preview-qa/connected-native-network-fixed.log`.
+
+Google documents that standard reports/Explorations can take 24–48 hours to process data: [confirm data collection](https://support.google.com/analytics/answer/9333790?hl=en). This is a possible processing limit, not proof that the missing custom-action counts have been received; keep that check open until actually visible.

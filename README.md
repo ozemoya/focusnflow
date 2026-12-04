@@ -14,7 +14,7 @@ A campus study organizer built with Flutter and Firebase. Myles Miller (@ozemoya
 
 ## Readiness
 
-The no-billing collaboration and connected notification workflows pass on Android. Actual Google authentication, Remote Config and a readable native crash report are verified. Analytics funnel counts and genuine peer/team/video items remain open. See [current completion matrix](docs/Completion_Status.md).
+The no-billing collaboration and connected notification workflows pass on Android. Actual Google authentication, Remote Config and a readable native crash report are verified. Analytics funnel counts and individual ownership and video items remain open; supplied peer feedback and its retest are documented. See [current completion matrix](docs/Completion_Status.md).
 
 | Service | Actual evidence / remaining work |
 | --- | --- |
@@ -32,6 +32,7 @@ Billing was checked again December 3 and remains disabled on Spark. No paid plan
 ## Review downloads
 
 - [Install-tested review APK](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Connected_Demo.apk)
+- [Live review APK for actual Google sign-in](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Live_Review.apk) — production Functions/Storage remain unavailable.
 - [PowerPoint with speaker notes](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Presentation_Review.pptx)
 - [All public review release assets](https://github.com/ozemoya/focusnflow/releases/tag/review-2026-12-03)
 
