@@ -1,6 +1,6 @@
 # FocusNFlow
 
-A campus study organizer built with Flutter and Firebase. Myles Miller (@ozemoya) and Eziz Bagshiyev (@ezizbagshiyev) are the undergraduate team. Implementation assistance and verification limits are recorded in [AI_Usage_Log.md](AI_Usage_Log.md); assigned roles are not claims of completed teammate work.
+A campus study organizer built with Flutter and Firebase. Myles Miller (@ozemoya) and Eziz Bagshiyev (@ezizbagshiyev) are the undergraduate team. Implementation assistance and verification limits are recorded in [AI_Usage_Log.md](AI_Usage_Log.md); assigned roles are not claims of completed teammate work. The user confirmed that Eziz helped develop the project concept; this credits concept development only. See [contributions](docs/Team_Contributions.md).
 
 ## Features
 

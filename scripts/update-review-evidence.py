@@ -125,3 +125,25 @@ deck.save(STAGE / 'candidate.pptx')
 doc = Document(DOCS / 'FocusNFlow_Technical_Report_Review.docx')
 paragraph_text(doc.paragraphs[20], '5. The user supplied Uyiosa’s actual feedback and confirmed approval to work on this project. Clearer availability wording and a prominent timer finish address the feedback; exact developer retest results are recorded in Peer_Feedback_Response.md. No original instructor message or follow-up peer review is claimed.')
 doc.save(DOCS / 'FocusNFlow_Technical_Report_Review.docx')
+# December 3 follow-up: user-confirmed concept credit and observed event queue.
+deck = Presentation(STAGE / 'candidate.pptx')
+shape_text(16, 6, '\n'.join([
+    '• Both helper states passed; original value restored',
+    '• Real trigger pushes and background tap passed',
+    '• Device events logged; funnel counts pending']))
+shape_text(20, 6, '\n'.join([
+    '• Eziz helped develop the FocusNFlow concept',
+    '• AI-assisted implementation and checks are recorded',
+    '• Each presenter must confirm technical ownership']))
+for index, note in {
+    16: 'Live Analytics funnel rechecked December 3: Today / December 3 still shows No data available. This is not verified zero counts. The dedicated actual-action native test passed; the Android measurement service logged discover_groups, join_group and accept_session in order with data_source=local_demo, debug mode disabled. At approximately 8:15 PM Eastern, the standard upload was queued for approximately 8:50 PM Eastern. A queued upload is not backend ingestion or a measured conversion. Keep counts unverified until visible in the saved Analytics exploration. Other live-service evidence remains as documented in Live_Service_Verification.md.',
+    20: 'The user confirmed on December 3 that Eziz helped develop the FocusNFlow concept. Credit concept development only: no specific idea, implementation, test, commit or independent learning outcome was supplied. Each presenter must still explain personally understood technical/lifecycle evidence required by the course. See Team_Contributions.md. AI-assisted implementation, artifacts and checks are attributed in AI_Usage_Log.md.',
+}.items():
+    frame = deck.slides[index].notes_slide.notes_text_frame
+    paragraph_text(frame.paragraphs[0], note)
+    for paragraph in frame.paragraphs[1:]: paragraph_text(paragraph, '')
+frame = deck.slides[19].notes_slide.notes_text_frame
+for paragraph in frame.paragraphs:
+    if 'Eziz’s actual contribution remains unknown' in paragraph.text:
+        paragraph_text(paragraph, paragraph.text.replace('Eziz’s actual contribution remains unknown', 'Eziz helped develop the concept, as confirmed by the user; technical ownership is still unverified'))
+deck.save(STAGE / 'candidate.pptx')

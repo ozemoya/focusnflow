@@ -29,7 +29,7 @@ Google login remains available in the live build on emulator-5554. The connected
 1. Verify actual successful custom feature events and processed conversion counts in the saved Analytics funnel. Realtime probe/automatic events alone are insufficient.
 2. The updated repository, PowerPoint and both exact tested APKs are now public in review-2026-12-03. Unauthenticated downloads returned HTTP 200 and matched local SHA-256 values. The real video URL still needs recording/upload and a signed-out check. December 2 assets are historical.
 3. Uyiosa's actual feedback is now supplied and recorded in Peer_Feedback_Response.md; clearer availability and timer completion are implemented with retest results tracked there. The user confirmed approval to work on this project. No original instructor message or follow-up peer confirmation has been inspected.
-4. Each member must materially implement or verify personally owned work, retain attributable history and explain it. Eziz's contribution/learning is not inferred from repository access or AI-authored materials.
+4. The user confirmed Eziz helped develop the project concept; this contribution is recorded in Team_Contributions.md. No implementation, testing, commits or learning is inferred from concept participation. Each presenter still needs personally understood technical/lifecycle evidence required by the course.
 5. Both members rehearse and record the required 20–25 minute presentation covering FOC-U1, FOC-U2 and each presenter's owned lifecycle question. Use Recording_Readiness.md; it is an outline, not invented first-person testimony.
 6. Recheck all four artifacts and the actual final form before each student's authorized submission; verify each receipt afterward. Nothing was submitted.
 

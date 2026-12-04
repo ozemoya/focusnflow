@@ -8,7 +8,7 @@ Use this alongside Official_Requirements_Check.md and Completion_Status.md. This
 - Preserve the real Google-signed-in app on emulator-5554. Use emulator-5556 for fictional local collaboration. Explain the separation: real social Auth/free telemetry, local Functions/Storage, synthetic accounts and room data.
 - Show an actual clean build, versions and current tests. Use the current install-tested APK, not a stale release download.
 - Open the actual FCM, Remote Config, Analytics and Crashlytics evidence. A configured service or empty funnel does not count as a successful feature demonstration.
-- Confirm both members' real contributions, personally understood code and one lifecycle question each. Use Uyiosa's supplied feedback and the documented actual retest in Peer_Feedback_Response.md. Do not read invented learning or teammate claims.
+- Credit Eziz's user-confirmed help developing the concept. Confirm both members' personally understood code and one lifecycle question each; concept participation alone does not identify implementation/testing ownership. Use Uyiosa's supplied feedback and the documented actual retest in Peer_Feedback_Response.md. Do not read invented learning or teammate claims.
 
 ## Suggested 23-minute run
 
