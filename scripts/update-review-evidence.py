@@ -147,3 +147,21 @@ for paragraph in frame.paragraphs:
     if 'Eziz’s actual contribution remains unknown' in paragraph.text:
         paragraph_text(paragraph, paragraph.text.replace('Eziz’s actual contribution remains unknown', 'Eziz helped develop the concept, as confirmed by the user; technical ownership is still unverified'))
 deck.save(STAGE / 'candidate.pptx')
+# User requested removal of the recurring footer from every slide.
+deck = Presentation(STAGE / 'candidate.pptx')
+removed = 0
+for slide in deck.slides:
+    for shape in list(slide.shapes):
+        if shape.has_text_frame and 'Working evidence deck' in shape.text:
+            shape._element.getparent().remove(shape._element)
+            removed += 1
+assert not any('working evidence deck' in shape.text.lower() for slide in deck.slides for shape in slide.shapes if shape.has_text_frame)
+shape_text(16, 6, '\n'.join([
+    '• Both helper states passed; original value restored',
+    '• Real trigger pushes and background tap passed',
+    '• Analytics receives feature events; funnel processing']))
+frame = deck.slides[16].notes_slide.notes_text_frame
+paragraph_text(frame.paragraphs[0], 'December 3 follow-up: the queued Analytics batch was uploaded successfully with HTTP 204 at 8:25 PM Eastern using the documented temporary Android development diagnostic mode. The live Realtime console then showed 3 discover_groups, 5 join_group and 3 accept_session events from disclosed synthetic tests. These are event counts, not funnel-user or conversion counts. The discovery condition now exactly matches discover_groups, followed indirectly by join_group and accept_session. The saved validation date range is fixed at December 2–3 rather than the moving Today preset. Processed funnel totals remain unverified until visible. Debug mode was restored to off. Billing remains disabled.')
+for paragraph in frame.paragraphs[1:]: paragraph_text(paragraph, '')
+deck.save(STAGE / 'candidate.pptx')
+print(f'Removed {removed} recurring footers; preserved {len(deck.slides)} slides.')

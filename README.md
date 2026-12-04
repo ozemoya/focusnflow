@@ -24,7 +24,7 @@ The no-billing collaboration and connected notification workflows pass on Androi
 | Cloud Functions | Authenticated commands and two Firestore triggers pass emulators. Production deployment remains blocked with billing disabled by user choice. |
 | FCM | Real native foreground direct and topic messages received on Android. Both local trigger messages, denied/granted permission and background tap to the correct group passed in the connected variant. |
 | Remote Config | Live native fetch and visible Plan labels passed with helper false and true; original setting restored. See [verification](docs/Remote_Config_Verification.md). |
-| Analytics | Optional fixed feature events implemented; console events/funnel evidence remains open. |
+| Analytics | Actual discovery, join and acceptance events now received in the live Realtime console after the queued upload was resolved. Exact-step funnel and fixed validation dates configured; processed funnel totals remain pending. |
 | Crashlytics | Actual gated native development crash captured; console shows readable Kotlin/Java stack for version 1.0.1 (4). Release Dart obfuscation symbols are not claimed. |
 
 Billing was checked again December 3 and remains disabled on Spark. No paid plan or billing linkage was enabled. Production collaboration depends on the pending function deployment. The original proposal was submitted November 20; the user confirmed project approval on December 3 (original instructor message not inspected). The official assignment was reread in the user's Chrome on December 3; see [requirements and final destination](docs/Official_Requirements_Check.md).
