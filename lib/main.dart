@@ -22,19 +22,34 @@ import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
+    final firebase = await Firebase.initializeApp(
+      name: AppServices.emulatorMode ? 'focusnflow-demo' : null,
+      options: AppServices.emulatorMode
+          ? const FirebaseOptions(
+              apiKey: 'ADemoProjectApiKey000000000000000000000',
+              appId: '1:1:android:1',
+              messagingSenderId: '1',
+              projectId: 'demo-focusnflow',
+              storageBucket: 'demo-focusnflow.appspot.com',
+            )
+          : DefaultFirebaseOptions.currentPlatform,
     ).timeout(const Duration(seconds: 15));
+    AppServices.app = firebase;
+    final auth = FirebaseAuth.instanceFor(app: firebase);
+    final db = FirebaseFirestore.instanceFor(app: firebase);
     if (const bool.fromEnvironment('USE_FIREBASE_EMULATORS')) {
       const host = String.fromEnvironment(
         'EMULATOR_HOST',
         defaultValue: '10.0.2.2',
       );
-      await FirebaseAuth.instance.useAuthEmulator(host, 9099);
-      FirebaseFirestore.instance.useFirestoreEmulator(host, 8185);
-      FirebaseFunctions.instanceFor(region: 'us-east1')
-          .useFunctionsEmulator(host, 5001);
-      await FirebaseStorage.instance.useStorageEmulator(host, 9199);
+      await auth.useAuthEmulator(host, 9099);
+      db.useFirestoreEmulator(host, 8185);
+      FirebaseFunctions.instanceFor(
+        app: firebase,
+        region: 'us-east1',
+      ).useFunctionsEmulator(host, 5001);
+      await FirebaseStorage.instanceFor(app: firebase)
+          .useStorageEmulator(host, 9199);
     }
     try {
       await AppServices.initialize();
@@ -43,11 +58,8 @@ Future<void> main() async {
     }
     runApp(
       FocusNFlowApp(
-        service: FirebaseAccountService(FirebaseAuth.instance),
-        profileStore: FirestoreProfileStore(
-          FirebaseFirestore.instance,
-          FirebaseAuth.instance,
-        ),
+        service: FirebaseAccountService(auth),
+        profileStore: FirestoreProfileStore(db, auth),
       ),
     );
   } catch (_) {
@@ -765,7 +777,10 @@ class _StudyHomeState extends State<StudyHome> {
                         session: widget.service,
                         store: widget.profileStore!,
                       )
-                    : SignInPage(service: widget.service),
+                    : SignInPage(
+                        service: widget.service,
+                        allowGoogle: !AppServices.emulatorMode,
+                      ),
               ),
             ),
     ),
@@ -930,13 +945,43 @@ class _StudyHomeState extends State<StudyHome> {
                             ]
                           : widget.profileStore != null && selected != 'Profile'
                           ? [
-                            Text(sections[selected]!, style: heading),
-                            const SizedBox(height: 18),
-                            ClipRRect(borderRadius: BorderRadius.circular(24), child: SizedBox(height: 220, child: StudyArt(scene: selected == 'Groups' ? 2 : selected == 'Rooms' ? 1 : 0))),
-                            const SizedBox(height: 20),
-                            const Text('Sign in to find rooms, join your circle and save your study plans.'),
-                            FilledButton(onPressed: widget.checkingAccount || widget.accountError != null ? null : () => Navigator.push(context, MaterialPageRoute<Object?>(builder: (_) => SignInPage(service: widget.service))), child: const Text('Sign in to continue')),
-                          ]
+                              Text(sections[selected]!, style: heading),
+                              const SizedBox(height: 18),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(24),
+                                child: SizedBox(
+                                  height: 220,
+                                  child: StudyArt(
+                                    scene: selected == 'Groups'
+                                        ? 2
+                                        : selected == 'Rooms'
+                                        ? 1
+                                        : 0,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              const Text(
+                                'Sign in to find rooms, join your circle and save your study plans.',
+                              ),
+                              FilledButton(
+                                onPressed:
+                                    widget.checkingAccount ||
+                                        widget.accountError != null
+                                    ? null
+                                    : () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute<Object?>(
+                                          builder: (_) => SignInPage(
+                                            service: widget.service,
+                                            allowGoogle:
+                                                !AppServices.emulatorMode,
+                                          ),
+                                        ),
+                                      ),
+                                child: const Text('Sign in to continue'),
+                              ),
+                            ]
                           : pages[selected]!(),
                     ),
                   ),

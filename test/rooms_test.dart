@@ -20,11 +20,11 @@ void main() {
     );
     expect(
       occupancyLabel(room(const Duration(minutes: 5, seconds: 1), 1), now),
-      startsWith('Stale'),
+      contains('Availability not confirmed'),
     );
     expect(
       occupancyLabel(room(const Duration(seconds: -1), 1), now),
-      startsWith('Stale'),
+      contains('Availability not confirmed'),
     );
   });
   test('full and offline never look available', () {

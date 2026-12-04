@@ -1,0 +1,26 @@
+# Live Firebase service evidence — December 3, 2026
+
+Billing remains disabled on Spark. These checks do not claim deployed production Functions or Storage.
+
+| Requirement | Observed result | Reproduction / evidence |
+| --- | --- | --- |
+| Social Auth | Actual Google chooser selection reached authenticated workspace. Firebase Auth independently reported `google.com` and a recent login. Cold restart retained session. | Google_SignIn_Verification.md; design/google-signin/signed-in-restart.png; scripts/verify-google-session.cjs |
+| Composite index | Deployed room capacity/name index; authenticated capacity-filtered, name-ordered live query and empty-result boundary passed. Probe account removed. | firestore.indexes.json; security/room-index-live.mjs; private preview-qa/room-index-live-ready2.log |
+| FCM transport | Actual Android foreground receipt of direct and unique-topic messages passed. Temporary topic was unsubscribed and private target file removed from device. | lib/development/service_probe.dart; scripts/send-fcm-probe.cjs; private preview-qa/live-services-device-current.log |
+| Remote Config | Actual helper false and true Plan behavior passed; original value restored. | Remote_Config_Verification.md; design/remote-config/ |
+| Crashlytics | Actual native fatal development test crash captured. Issue console shows version 1.0.1 (4), Android 17, event Dec 3 at 7:34:44 PM and readable Kotlin/Java stack. Restart reported previous native crash and requested pending upload. | Console issue below; gated development probe; private preview-qa/live-services-device-current.log |
+| Analytics | User-authorized no-cost activation completed with optional sharing off. Property 567185477 dashboard shows one recent active test device. Saved study-action funnel; processed custom events/counts remain unverified. | Funnel below; connected native workflow test in progress |
+
+Crash issue: https://console.firebase.google.com/u/2/project/focusnflow-myles-eziz/crashlytics/app/android:com.example.focusnflow/issues/ece9690113b884780b157ecd849ebd37?time=7d&types=crash
+
+The displayed stack identifies `FlutterFirebaseCrashlyticsPlugin.crash$lambda$0` at `FlutterFirebaseCrashlyticsPlugin.kt:82`, followed by readable Android Handler and Zygote frames. This is native debug crash evidence. It does not establish release Dart obfuscation mapping or a physical-device test. Two console crash events do not imply two real human users.
+
+Saved funnel: https://analytics.google.com/analytics/web/?authuser=2&hl=en#/analysis/a418437394p567185477/edit/EwcYRA8vTeKNHGxpe_kp9A
+
+Closed funnel steps: event name contains `discover_groups`, followed indirectly by `join_group`, followed indirectly by `accept_session`. Counts must come from actual successful commands and navigation; no values are fabricated. Connected demo events carry `data_source=local_demo`. Synthetic accounts and rooms are disclosed.
+
+The SDK now uses installation-ID registration, requiring the explicit Android messaging opt-in and Admin SDK 14.5.1 `fid` targeting. Updating that mismatch fixed actual transport. FIDs and OAuth credentials stay in ignored/private files and are excluded from public evidence. Development crash/probe entrypoints are opt-in and are not invoked by the normal app.
+
+## Connected workflow verification
+
+The complete native connected workflow passed on December 3 (94 seconds): Remote Config fetch, notification denial and later grant, installation-ID registration, real FCM receipt from both emulated Firestore triggers, background notification tap and a single correct group route. The safe screenshot is `design/notifications/background-tap.png`. Actual successful local-data actions requested Analytics events. This closes the tested Android permission/foreground/background delivery/deep-link paths; it does not claim cloud Function deployment, physical devices or exactly-once push. Private run log: `preview-qa/connected-native-network-fixed.log`.

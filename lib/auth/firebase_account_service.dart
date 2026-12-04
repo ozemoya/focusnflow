@@ -13,6 +13,11 @@ class FirebaseAccountService
 
   @override
   Future<Account> signInWithGoogle() async {
+    if (AppServices.emulatorMode) {
+      throw const AccountFailure(
+        'Use an email account in the local demonstration.',
+      );
+    }
     try {
       await (googleReady ??= GoogleSignIn.instance.initialize());
       final google = await GoogleSignIn.instance.authenticate();

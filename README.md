@@ -14,28 +14,28 @@ A campus study organizer built with Flutter and Firebase. Myles Miller (@ozemoya
 
 ## Readiness
 
-The app code and local collaboration flow are implemented. This is a review build, not a claim that every required production service is verified. See [current completion matrix](docs/Completion_Status.md).
+The no-billing collaboration and connected notification workflows pass on Android. Actual Google authentication, Remote Config and a readable native crash report are verified. Analytics funnel counts and genuine peer/team/video items remain open. See [current completion matrix](docs/Completion_Status.md).
 
 | Service | Actual evidence / remaining work |
 | --- | --- |
-| Authentication | Email lifecycle/restoration previously checked live and on Android. Google code exists; provider/OAuth setup and interactive verification remain open. |
-| Firestore | Owner profile rules and production room/catalog rules deployed; profile live checks passed. Collaboration transactions and permissions pass local emulators. |
+| Authentication | Email lifecycle checked. Actual Google sign-in, authenticated Firebase `google.com` provider lookup and signed-in cold restart passed on this OMEN December 3. See [verification](docs/Google_SignIn_Verification.md). |
+| Firestore | Production owner/profile and room rules deployed. Capacity/name composite index deployed and authenticated live query passed; disposable probe account removed. Collaboration commands and rules checked locally. |
 | Storage | Private image access, MIME and size checks pass the Storage emulator; production bucket remains unavailable with billing disabled by user choice. |
 | Cloud Functions | Authenticated commands and two Firestore triggers pass emulators. Production deployment remains blocked with billing disabled by user choice. |
-| FCM | Permission/token/open handling implemented, trigger inbox fallback verified locally; real device push delivery remains unverified. |
+| FCM | Real native foreground direct and topic messages received on Android. Both local trigger messages, denied/granted permission and background tap to the correct group passed in the connected variant. |
 | Remote Config | Live native fetch and visible Plan labels passed with helper false and true; original setting restored. See [verification](docs/Remote_Config_Verification.md). |
 | Analytics | Optional fixed feature events implemented; console events/funnel evidence remains open. |
-| Crashlytics | Native plugin, optional error hooks and gated debug crash control implemented; real symbolicated crash/console evidence remains open. |
+| Crashlytics | Actual gated native development crash captured; console shows readable Kotlin/Java stack for version 1.0.1 (4). Release Dart obfuscation symbols are not claimed. |
 
-Billing was checked December 2 and is disabled. No paid plan or billing linkage was enabled. Production collaboration depends on the pending function deployment. The original proposal was submitted November 20; instructor approval has not been confirmed. The course domain currently fails DNS resolution, so presentation prompt paraphrases must be checked against the official page when available.
+Billing was checked again December 3 and remains disabled on Spark. No paid plan or billing linkage was enabled. Production collaboration depends on the pending function deployment. The original proposal was submitted November 20; the user confirmed project approval on December 3 (original instructor message not inspected). The official assignment was reread in the user's Chrome on December 3; see [requirements and final destination](docs/Official_Requirements_Check.md).
 
 ## Review downloads
 
-- [Install-tested review APK](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-02/FocusNFlow_Review.apk)
-- [PowerPoint with speaker notes](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-02/FocusNFlow_Presentation_Review.pptx)
-- [All public review release assets](https://github.com/ozemoya/focusnflow/releases/tag/review-2026-12-02)
+- [Install-tested review APK](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Connected_Demo.apk)
+- [PowerPoint with speaker notes](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Presentation_Review.pptx)
+- [All public review release assets](https://github.com/ozemoya/focusnflow/releases/tag/review-2026-12-03)
 
-These are prerelease review files. Production collaboration setup and the real recording remain pending. APK hash/install scope: [Release_Verification.md](docs/Release_Verification.md).
+These are prerelease review files. The connected APK requires local services on the computer. Use [setup](docs/No_Billing_Demo.md) and the [recording checklist](docs/Recording_Readiness.md). The real recording and remaining checks are pending. APK hash/install scope: [Release_Verification.md](docs/Release_Verification.md).
 
 ## Review documents
 
@@ -48,6 +48,14 @@ These are prerelease review files. Production collaboration setup and the real r
 The deck targets a rehearsed 23-minute walkthrough; no recording or runtime is claimed. Both members must present their actual owned evidence. No peer feedback, teammate learning, signature, video link or final submission has been invented. The signed statement remains private and is not stored in this public repository.
 
 ## Run and verify
+
+### Run without billing
+
+Use the [local demo guide](docs/No_Billing_Demo.md) for a working emulator-backed alternative to paid Functions/Storage deployment. Run `node scripts/local-demo.cjs start`, then in a second terminal run `node scripts/local-demo.cjs verify`, `node scripts/local-demo.cjs build` and `node scripts/local-demo.cjs install emulator-5554`. Use the actual ID from `adb devices`. Keep the backend terminal open. Create fictional email accounts inside the app.
+
+The demo uses the separate `demo-focusnflow` project and hides Google login and cloud telemetry controls. It requires this computer's local backend; it is not a standalone Internet service. Google remains in the live build because the official assignment requires one social provider. Local Functions/Storage checks do not establish FCM delivery or Analytics/Crashlytics console results.
+
+### Other checks
 
 Use the pinned versions in pubspec.lock and the npm lockfiles. Flutter/Dart and Android setup are required; the functions deployment runtime is Node 22 (local emulator verification used host Node 24).
 

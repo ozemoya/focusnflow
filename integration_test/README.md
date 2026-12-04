@@ -1,5 +1,7 @@
 # Opted-in native authentication check
 
+For the separate no-billing app entry-point test, see [No_Billing_Demo.md](../docs/No_Billing_Demo.md). It uses `demo-focusnflow`, fictional local accounts, and `USE_FIREBASE_EMULATORS=true`; it does not test live Google authentication or cloud push delivery.
+
 Use a dedicated Android emulator with no existing FocusNFlow session. Run:
 
 `flutter test integration_test/auth_device_test.dart -d emulator-5554 --dart-define=LIVE_AUTH_DEVICE=true`

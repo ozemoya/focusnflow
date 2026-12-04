@@ -18,7 +18,7 @@ String occupancyLabel(
   }
   final age = now.difference(stamp.toDate());
   if (age.isNegative || age > const Duration(minutes: 5)) {
-    return 'Stale report · check before visiting';
+    return 'Availability not confirmed · old or invalid report; check before visiting';
   }
   final capacity = room['capacity'];
   if (capacity is! int || capacity < 1 || count > capacity) {
@@ -39,10 +39,14 @@ class RoomsPanel extends StatefulWidget {
 class _RoomsPanelState extends State<RoomsPanel> {
   String query = '', amenity = 'All';
   int seats = 1;
-  late final stream = widget.db
-      .collection('rooms')
-      .orderBy('name')
-      .snapshots(includeMetadataChanges: true);
+  Stream<QuerySnapshot<Map<String, dynamic>>> roomStream(int minimumSeats) =>
+      widget.db
+          .collection('rooms')
+          .where('capacity', isGreaterThanOrEqualTo: minimumSeats)
+          .orderBy('capacity')
+          .orderBy('name')
+          .snapshots(includeMetadataChanges: true);
+  late Stream<QuerySnapshot<Map<String, dynamic>>> stream = roomStream(seats);
   Timer? clock;
   @override
   void initState() {
@@ -95,12 +99,15 @@ class _RoomsPanelState extends State<RoomsPanel> {
             items: [1, 4, 8]
                 .map((n) => DropdownMenuItem(value: n, child: Text('$n seats')))
                 .toList(),
-            onChanged: (v) => setState(() => seats = v!),
+            onChanged: (v) => setState(() {
+              seats = v!;
+              stream = roomStream(seats);
+            }),
           ),
         ],
       ),
       const Text(
-        'Demonstration catalog. Reports are synthetic, not campus sensors.',
+        'Demonstration catalog. Reports are synthetic, not campus sensors. Reports older than 5 minutes cannot confirm current availability.',
       ),
       const SizedBox(height: 16),
       StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(

@@ -1,34 +1,40 @@
 # Completion status — December 3, 2026
 
-The user requested completing the remaining project today. This status distinguishes implemented code from verified external behavior. It is not a final-submission receipt.
+The app has a working no-billing demonstration and substantially expanded verified service evidence. It is **not yet an all-requirements-complete submission**: processed Analytics funnel evidence, the final public package checks and genuine student/recording items below remain open. Billing stays disabled on Spark; no paid services were enabled.
 
-## Implemented and checked
+## Requirement-by-requirement evidence
 
-- Existing email account registration/login/logout and reset adapter; previous installed restoration evidence remains in increments 10–11.
-- Owner-only Firestore profile editor, authenticated room catalog, capacity/amenity/search filters and honest unknown/stale/offline occupancy.
-- Backend-authorized group membership, bounded capacity, owner removal, ordered retry-safe chat, session proposal/revision/accept/cancel, private free-time publication and transactional conflict rejection across participant calendars.
-- Shared server timer state, revision checks, operation receipts, server-clock sampling and reconnect/resume refresh. Local emulator tests use separate authenticated clients; this is not two physical-device evidence.
-- Member-only image upload/download/delete rules, size/type validation, upload progress/cancel UI and safe retrieval through authenticated SDK calls.
-- Bounded helper and deadline-first baseline evaluated on 12 fixed cases; actual metrics and a fragmentation counterexample are published.
-- Two Firestore trigger handlers create deduplicated private inbox entries and attempt generic FCM updates. Actual push transport is skipped in emulator checks.
-- SDK wiring for optional Analytics/Crashlytics diagnostics, FCM permission/token/open handling, Remote Config helper toggle/fallback and Google sign-in. Wiring alone does not verify those external services.
+| Requirement | Current evidence and scope |
+| --- | --- |
+| Email plus social Auth | Email lifecycle/restoration previously verified. Actual Google authentication, fresh Firebase `google.com` provider lookup and authenticated cold restart passed December 3 on the OMEN Pixel 7 Pro emulator. See Google_SignIn_Verification.md. |
+| Private profile/courses/availability | Owner rules and live profile boundary checks; installed profile save/readback and course CRUD; local availability acceptance checks. |
+| Rooms and Firestore | Capacity/amenity/search filters and honest fresh/stale/unknown/offline occupancy. Production synthetic catalog/rules deployed. Capacity/name composite index deployed and authenticated live query/empty boundary passed; disposable account removed. |
+| Controlled groups/chat | Local capacity race, owner removal/member exit, member-only ordered retry-safe chat and deletion tombstones; rules deny unauthorized access. |
+| Conflict-safe sessions/shared timer | Transactional propose/revise/accept/cancel with private free-time and cross-group calendar conflict protection. Server clock/revision/idempotent timer checks; three paired native phases passed across two Android emulators. See Paired_Timer_Verification.md. |
+| Storage | Native local upload/read/delete and emulator MIME/size/member access boundaries passed. Progress/cancel UI implemented. Production bucket remains incomplete with billing disabled. |
+| Functions | Authenticated commands and two actual Firestore-triggered private inboxes pass local integration. Connected variant forwarded both triggers through real FCM, received on Android. Production Functions remain undeployed. |
+| FCM | Actual direct/topic foreground delivery, denied Android permission then grant, both local trigger messages and background notification tap to correct group passed. Duplicate-route guard checked. Private inbox remains on push failure. See Live_Service_Verification.md. |
+| Remote Config | Actual native helper false/true Plan behavior passed; original parameter restored. Connected live fetch passed. See Remote_Config_Verification.md. |
+| Analytics | Authorized activation complete, optional sharing off. Real SDK events visible in Realtime. Discover → Join → Accept funnel saved with today's date, but processed custom-action/funnel counts remain unverified. Do not call an empty funnel complete. |
+| Crashlytics | Actual gated native fatal crash captured; issue console shows version 1.0.1 (4) and readable Kotlin/Java stack. Native development evidence only; release Dart obfuscation mapping is not claimed. |
+| Helper/FOC-U2 | Bounded helper vs deadline-first evaluated on 12 fixed synthetic cases. Conflicts, balance, uncovered work and an equal-deadline fragmentation counterexample documented; no universal improvement claimed. |
+| Build/tests | Latest analysis clean and 57 Flutter tests passed, including the feedback state checks. Eight backend cases and nine full local backend integration checks passed after SDK update. Connected Android workflow passed, including the 81-second permission-request coalescing follow-up. The feedback retest passed a real one-minute timer in 65 seconds. |
+| Recording APK | Connected release 1.0.1+4 built, installed and cold-launched on emulator-5556; actual signed-out workspace inspected. SHA-256 `5a7c9b62ec3622fcf5f17fecbe9118cd51ba0362a4a50e0dccd419273f5a8e6c`. Requires host local services. |
+| Official scope/destination | Current course instructions reread; final Project 02 - Final #2 / Dropbox 4905468, due December 13 at 11:59 PM. No submission. See Official_Requirements_Check.md. |
 
-Verified so far today: 56 Flutter tests, clean analysis, Android debug compilation, eight backend service cases, twelve Firestore rule cases and nine full local Firebase integration checks. The installed Pixel 7 Pro workspace test passed: six-screen navigation, plan generation, profile save/readback, private course create/edit/delete, direct Focus timer access, chat send, timer start/pause and eight actual screenshots. It used local Firebase emulators and Flutter test-channel text input, not manual keyboard input or production collaboration. A screenshot-directory permission failure and an earlier incomplete wait were corrected in the test harness before the passing run. Three paired native timer phases also passed on separate Pixel 7 Pro and Pixel 4 AVDs: seed/start revision 1, second-emulator pause revision 2, then first-emulator observe/resume revision 3. These remain local-emulator backend results, not deployed-cloud or physical-device proof. The final 55.8-MB release APK (version code 2) was installed and cold-launched on the Pixel 4 AVD; its signed-out workspace was visually checked. This is a release install/launch check, not a deployed-production collaboration test.
+Google login remains available in the live build on emulator-5554. The connected recording build uses separate fictional local Auth and collaboration plus live free Remote Config/FCM/optional diagnostics. Pure-local mode disables external service controls. No room sensors, physical devices, public hosted collaboration, instructor waiver or production release key are claimed. Setup: No_Billing_Demo.md.
 
-Production Firestore rules and the Remote Config helper parameter were deployed. The production catalog contains three explicitly synthetic room documents. Billing was checked and is disabled; Google provider configuration returned not found. No billing account or paid plan was enabled. The course domain returned DNS NXDOMAIN in a public DNS check, so the current official instructions/Q&A could not be reread; saved requirements remain the working source.
+## Still required before claiming fully complete
 
-## Required external completion items
+1. Verify actual successful custom feature events and processed conversion counts in the saved Analytics funnel. Realtime probe/automatic events alone are insufficient.
+2. Reconcile and publish the current repository, PowerPoint and exact tested APK; verify all final links without owner sign-in. Old December 2 release assets do not represent today's source. The real video URL cannot be checked until recorded/uploaded.
+3. Uyiosa's actual feedback is now supplied and recorded in Peer_Feedback_Response.md; clearer availability and timer completion are implemented with retest results tracked there. The user confirmed approval to work on this project. No original instructor message or follow-up peer confirmation has been inspected.
+4. Each member must materially implement or verify personally owned work, retain attributable history and explain it. Eziz's contribution/learning is not inferred from repository access or AI-authored materials.
+5. Both members rehearse and record the required 20–25 minute presentation covering FOC-U1, FOC-U2 and each presenter's owned lifecycle question. Use Recording_Readiness.md; it is an outline, not invented first-person testimony.
+6. Recheck all four artifacts and the actual final form before each student's authorized submission; verify each receipt afterward. Nothing was submitted.
 
-1. The user explicitly chose to keep billing disabled. Cloud Functions deployment and the required Storage bucket remain incomplete; obtain an instructor-approved alternative if billing stays disabled. Production collaboration calls depend on these functions; local emulator results do not complete cloud deployment.
-2. Configure Google provider/OAuth client and signing fingerprint, then complete an actual interactive sign-in.
-3. Verify real notification permission/delivery/deep link, Analytics funnel/console events and a symbolicated development Crashlytics crash. No console screenshot is invented.
-4. Installed workspace and release install/launch checks have passed; retain the two-AVD shared-timer evidence and verify deployed-cloud/device failure recovery.
-5. Obtain real peer feedback/retest and instructor approval status. Neither is assumed.
-6. Eziz must materially implement or verify owned work and record his own commits/explanation. Repository access is verified; no contribution or learning is invented.
-7. Both members rehearse and record the required 20–25 minute presentation, provide the accessible video link, and individually submit to the actual final Dropbox. Proposal Dropbox 4905471 is not assumed to be the final destination.
+The rubric permits console/emulator evidence and disclosed simulations, making the local Firebase setup a usable no-billing demonstration. Production Functions/Storage remain incomplete; this document does not claim instructor approval of an alternative or guarantee a grade. All synthetic data and AI assistance must be disclosed. Original private signed material and student IDs stay private.
 
-The original user-supplied signed statement remains private. Do not publish it or student IDs. The original proposal is preserved as a proposal draft unless actual approval is confirmed. Final package/deck/report must be reconciled against the current official page when it is available.
+## Verification notes
 
-## December 3 evidence reconciliation
-
-The December 2 live native Remote Config runs passed both helper states and removed both disposable Auth accounts. The original remote parameter was restored. See Remote_Config_Verification.md and the actual screenshots. This closes the visible live-toggle check only. Billing remains disabled by explicit user choice. Browser access remains unavailable; Google provider and console-only checks are still open. The published review deck/report have not yet been regenerated for this evidence update.
+Initial user changes were preserved. The OAuth JSON matched the prepared patch, so the patch was not reapplied. Tooling access recovered; no SDK or billing upgrade was made. Emulator DNS, a test error-handler override and stale generated release-plugin registration caused failed attempts before corrected passing runs. Google_SignIn_Verification.md retains that chronology. Ignored preview-qa logs contain private probe details and are excluded from the review package.

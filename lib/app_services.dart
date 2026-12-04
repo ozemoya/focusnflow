@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:crypto/crypto.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -20,9 +23,17 @@ Future<void> backgroundMessage(RemoteMessage message) async {
 }
 
 class AppServices {
+  static FirebaseApp? app;
+  static FirebaseAuth get auth =>
+      FirebaseAuth.instanceFor(app: app ?? Firebase.app());
+  static FirebaseFirestore get db =>
+      FirebaseFirestore.instanceFor(app: app ?? Firebase.app());
   static bool emulatorMode = const bool.fromEnvironment(
     'USE_FIREBASE_EMULATORS',
   );
+  static bool get liveServicesEnabled =>
+      !emulatorMode ||
+      const bool.fromEnvironment('CONNECT_FREE_FIREBASE_SERVICES');
   static final navigator = GlobalKey<NavigatorState>();
   static final helperEnabled = ValueNotifier(true);
   static final configStatus = ValueNotifier('Using the local helper default.');
@@ -31,12 +42,24 @@ class AppServices {
   );
   static final diagnostics = ValueNotifier(false);
   static final seen = <String>{};
+  static final openedIds = <String>{};
   static StreamSubscription<String>? tokenUpdates;
   static StreamSubscription<User?>? accountUpdates;
   static StreamSubscription<RemoteMessage>? incoming, opened;
   static String? registeredUid, registeredToken;
   static Future<void> initialize() async {
-    if (emulatorMode) {
+    if (!liveServicesEnabled) {
+      diagnostics.value = false;
+      // A prior connected build may have persisted native collection consent.
+      // Disable collection for this isolated mode without changing that preference.
+      try {
+        await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(false);
+        await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+          false,
+        );
+      } catch (_) {
+        // Optional native diagnostics must not block an isolated local launch.
+      }
       configStatus.value = 'Local emulator build: helper default enabled.';
       notifications.value = 'Local emulator build: push delivery is disabled.';
       return;
@@ -95,11 +118,11 @@ class AppServices {
       }
     });
     opened = FirebaseMessaging.onMessageOpenedApp.listen(openMessage);
-    accountUpdates = FirebaseAuth.instance.authStateChanges().listen((
-      user,
-    ) async {
+    accountUpdates = auth.authStateChanges().listen((user) async {
       if (registeredUid != null && registeredUid != user?.uid) {
         navigator.currentState?.popUntil((route) => route.isFirst);
+        seen.clear();
+        openedIds.clear();
       }
       registeredUid = user?.uid;
       registeredToken = null;
@@ -114,6 +137,7 @@ class AppServices {
   }
 
   static Future<void> refreshConfig() async {
+    if (!liveServicesEnabled) return;
     try {
       await FirebaseRemoteConfig.instance.fetchAndActivate();
       helperEnabled.value = FirebaseRemoteConfig.instance.getBool(
@@ -131,6 +155,10 @@ class AppServices {
   }
 
   static Future<void> setDiagnostics(bool enabled) async {
+    if (!liveServicesEnabled) {
+      diagnostics.value = false;
+      return;
+    }
     diagnostics.value = enabled;
     await (await SharedPreferences.getInstance()).setBool(
       'diagnostics',
@@ -141,13 +169,21 @@ class AppServices {
   }
 
   static Future<void> event(String name) async {
-    if (!diagnostics.value) return;
+    if (!liveServicesEnabled || !diagnostics.value) return;
     try {
-      await FirebaseAnalytics.instance.logEvent(name: name);
+      await FirebaseAnalytics.instance.logEvent(
+        name: name,
+        parameters: emulatorMode ? {'data_source': 'local_demo'} : null,
+      );
     } catch (_) {}
   }
 
-  static Future<void> requestNotifications() async {
+  static Future<void>? notificationRequest;
+  static Future<void> requestNotifications() => notificationRequest ??=
+      requestNotificationsOnce().whenComplete(() => notificationRequest = null);
+
+  static Future<void> requestNotificationsOnce() async {
+    if (!liveServicesEnabled) return;
     try {
       final settings = await FirebaseMessaging.instance.requestPermission();
       final allowed =
@@ -162,7 +198,7 @@ class AppServices {
             'Permission denied. Updates remain in your in-app inbox.';
         return;
       }
-      final user = FirebaseAuth.instance.currentUser;
+      final user = auth.currentUser;
       if (user == null) {
         notifications.value = 'Sign in before registering this device.';
         return;
@@ -170,7 +206,7 @@ class AppServices {
       tokenUpdates ??= FirebaseMessaging.instance.onRegistered.listen((
         token,
       ) async {
-        final uid = FirebaseAuth.instance.currentUser?.uid;
+        final uid = auth.currentUser?.uid;
         if (uid != null) {
           try {
             await saveToken(uid, token);
@@ -183,6 +219,9 @@ class AppServices {
       });
       notifications.value = 'Permission granted. Registering this device…';
       await FirebaseMessaging.instance.register();
+      // Public, generic study notices only. Private group messages use direct
+      // delivery plus membership checks, never a guessable group topic.
+      await FirebaseMessaging.instance.subscribeToTopic('study_announcements');
     } catch (_) {
       notifications.value =
           'Notification setup unavailable. Your in-app inbox still works.';
@@ -190,10 +229,15 @@ class AppServices {
   }
 
   static Future<void> disconnectDevice() async {
-    if (emulatorMode) return;
+    if (!liveServicesEnabled) return;
+    try {
+      await FirebaseMessaging.instance
+          .unsubscribeFromTopic('study_announcements')
+          .timeout(const Duration(seconds: 5));
+    } catch (_) {}
     try {
       if (registeredUid != null && registeredToken != null) {
-        await FirebaseFirestore.instance
+        await db
             .doc('devices/$registeredUid/tokens/$registeredToken')
             .delete()
             .timeout(const Duration(seconds: 5));
@@ -208,8 +252,8 @@ class AppServices {
   }
 
   static Future<void> saveToken(String uid, String token) async {
-    final id = token.hashCode.toUnsigned(32).toRadixString(16);
-    await FirebaseFirestore.instance.doc('devices/$uid/tokens/$id').set({
+    final id = sha256.convert(utf8.encode(token)).toString();
+    await db.doc('devices/$uid/tokens/$id').set({
       'token': token,
       'updatedAt': FieldValue.serverTimestamp(),
     });
@@ -218,19 +262,23 @@ class AppServices {
   }
 
   static void openMessage(RemoteMessage message) {
-    final uid = FirebaseAuth.instance.currentUser?.uid,
-        group = message.data['groupId'];
+    final uid = auth.currentUser?.uid, group = message.data['groupId'];
     if (uid == null ||
         group == null ||
         !RegExp(r'^[a-zA-Z0-9_-]{1,100}$').hasMatch(group)) {
       return;
     }
-    navigator.currentState?.push(
+    final state = navigator.currentState;
+    if (state == null) return;
+    final id = message.data['eventId'] ?? message.messageId ?? '';
+    if (id.isNotEmpty && !openedIds.add(id)) return;
+    if (openedIds.length > 100) openedIds.remove(openedIds.first);
+    state.push(
       MaterialPageRoute<void>(
         builder: (_) => GroupPage(
           api: StudyApi(
-            FirebaseFirestore.instance,
-            FirebaseFunctions.instanceFor(region: 'us-east1'),
+            db,
+            FirebaseFunctions.instanceFor(app: app, region: 'us-east1'),
             uid,
           ),
           groupId: group,
@@ -257,11 +305,15 @@ class ServiceSettings extends StatelessWidget {
               'Optional feature events and crash reports. Task and message text is excluded.',
             ),
             value: enabled,
-            onChanged: AppServices.setDiagnostics,
+            onChanged: AppServices.liveServicesEnabled
+                ? AppServices.setDiagnostics
+                : null,
           ),
         ),
         OutlinedButton(
-          onPressed: AppServices.requestNotifications,
+          onPressed: AppServices.liveServicesEnabled
+              ? AppServices.requestNotifications
+              : null,
           child: const Text('Enable group notifications'),
         ),
         ValueListenableBuilder<String>(
@@ -270,7 +322,9 @@ class ServiceSettings extends StatelessWidget {
         ),
         const Divider(),
         OutlinedButton(
-          onPressed: AppServices.refreshConfig,
+          onPressed: AppServices.liveServicesEnabled
+              ? AppServices.refreshConfig
+              : null,
           child: const Text('Refresh helper settings'),
         ),
         ValueListenableBuilder<String>(
@@ -285,7 +339,7 @@ class ServiceSettings extends StatelessWidget {
         const Divider(),
         Text('Your inbox', style: Theme.of(context).textTheme.titleLarge),
         StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-          stream: FirebaseFirestore.instance
+          stream: AppServices.db
               .collection('inboxes/$uid/items')
               .orderBy('createdAt', descending: true)
               .limit(30)

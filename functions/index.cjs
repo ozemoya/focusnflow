@@ -40,7 +40,7 @@ async function notify(event, groupId, recipients, title, body, sessionId = '') {
     if (process.env.FUNCTIONS_EMULATOR === 'true') continue;
     for (const token of tokens.docs) {
       try {
-        await getMessaging().send({token: token.data().token, notification: {title, body}, data: {eventId, groupId, sessionId}, android: {notification: {tag: eventId}}});
+        await getMessaging().send({fid: token.data().token, notification: {title, body}, data: {eventId, groupId, sessionId}, android: {notification: {tag: eventId}}});
       } catch (error) {
         if (['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(error.code)) await token.ref.delete();
         else console.error('Notification push unavailable', {code: error.code ?? 'unknown'});
