@@ -29,3 +29,7 @@ The exact match avoids counting similarly named events. The date correction prev
 The exploration still showed No data available at the last processed-result check. An accepted upload and independent event counts do not prove the number of users who completed an ordered funnel. Keep that result open until the actual exploration renders numeric steps. Google documents processing delays for reports and Explorations; a delay is a possible explanation, not evidence of unobserved results.
 
 Official references: [Android diagnostic upload mode](https://firebase.google.com/docs/analytics/debugview) and [confirm collection / processing](https://support.google.com/analytics/answer/9333790?hl=en). Debug/test events must remain disclosed. No data filter was disabled and no paid export/service was enabled.
+
+## December 5 access check
+
+The chat browser could open Analytics, but the saved property link displayed “Missing permissions” and “You do not have access to the account or property.” Dismissing that dialog led to a different property; it was not used as FocusNFlow evidence. No access request, permission change, funnel edit or data change was made. This is an account/session access limitation, not proof that the saved funnel is empty or that the project owner lost access. Processed FocusNFlow funnel totals remain unverified until the appropriate account session can open property 567185477.
