@@ -52,7 +52,21 @@ The deck targets a rehearsed 23-minute walkthrough; no recording or runtime is c
 
 ### Run without billing
 
-Use the [local demo guide](docs/No_Billing_Demo.md) for a working emulator-backed alternative to paid Functions/Storage deployment. Run `node scripts/local-demo.cjs start`, then in a second terminal run `node scripts/local-demo.cjs verify`, `node scripts/local-demo.cjs build` and `node scripts/local-demo.cjs install emulator-5554`. Use the actual ID from `adb devices`. Keep the backend terminal open. Create fictional email accounts inside the app.
+Follow the [local demo guide](docs/No_Billing_Demo.md) for the emulator-backed setup. Start the backend from the repository root and keep that terminal open.
+
+```sh
+node scripts/local-demo.cjs start
+```
+
+Open a second terminal at the repository root to verify the backend, build the app, and list connected Android emulators.
+
+```sh
+node scripts/local-demo.cjs verify
+node scripts/local-demo.cjs build
+adb devices
+```
+
+Run `node scripts/local-demo.cjs install emulator-5554`, replacing `emulator-5554` with the ID of your Android emulator. Create fictional email accounts inside the app.
 
 The demo uses the separate `demo-focusnflow` project and hides Google login and cloud telemetry controls. It requires this computer's local backend; it is not a standalone Internet service. Google remains in the live build because the official assignment requires one social provider. Local Functions/Storage checks do not establish FCM delivery or Analytics/Crashlytics console results.
 
