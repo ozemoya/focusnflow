@@ -121,3 +121,7 @@ December 3 funnel repair: used official temporary Android Analytics diagnostic m
 All three saved funnel steps were subsequently normalized to explicit Event name exactly-matches filters, preserving indirect ordering and the fixed validation dates. The actual saved report was checked again and still showed No data available; no processed funnel total was claimed. PowerPoint footer removal passed text checks over all 23 PDF pages and all-slide visual review.
 
 December 5: Codex attempted a read-only processed Analytics funnel check in the chat browser. The saved property returned a missing-permissions dialog, so no funnel totals were inferred from another property. No account permissions or billing were changed.
+
+## December 6 presentation cleanup
+
+At the user's request, removed the recurring FOCUSNFLOW / time / presenter header from all 23 slides. Replaced slides 21–23's prompts with documented contributions, verified findings and actual package/submission details. Eziz receives concept-development credit; Myles's stated direction and no-billing requirement are distinguished from AI-assisted implementation/testing. No personal learning, Eziz code/test ownership or missing video URL was invented. The original native chart/workbook and layout were preserved after an import/export attempt omitted its workbook relationship. The corrected native package passed the presentation checks, rendered in PowerPoint, and the revised slides were visually inspected. No app, Firebase, billing or submission change was made.
