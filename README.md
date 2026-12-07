@@ -83,7 +83,7 @@ npm test --prefix functions
 cd security
 npm ci
 npm test
-node_modules/.bin/firebase emulators:exec --config ../firebase.json --project demo-focusnflow --only auth,firestore,functions,storage "node workspace-smoke.mjs"
+npm run test:smoke
 ```
 
 The smoke test uses only local Auth/Firestore/Functions/Storage emulators with fictional accounts. It refuses a non-demo project. It is separate from explicitly opted-in live checks. Native tests live in integration_test; workspace_device_test requires EMULATOR_WORKSPACE_TEST=true and local services reachable at 10.0.2.2. paired_timer_test runs seed on one emulator, pause on a second, then observe on the first using PAIRED_TIMER_PHASE. Never redirect these fixtures to production.
