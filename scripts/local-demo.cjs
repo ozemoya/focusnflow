@@ -43,6 +43,10 @@ async function ready() {
 async function main() {
   const action = process.argv[2];
   if (!['start', 'start-connected', 'seed', 'verify', 'build', 'build-connected', 'install', 'install-connected'].includes(action)) {
+    if (action !== undefined && action !== '--help' && action !== '-h') {
+      console.error(`Unknown local demo command: ${JSON.stringify(action)}`);
+      process.exitCode = 1;
+    }
     console.log('Usage: node scripts/local-demo.cjs start|seed|verify|build|install [emulator-ID]');
     console.log('Recording variant: start-connected, build-connected, install-connected. Free live services require an owner CLI session.');
     console.log('Local demo only. Start keeps services running; Ctrl+C exports private demo state.');
