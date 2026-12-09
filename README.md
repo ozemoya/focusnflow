@@ -86,7 +86,9 @@ npm test
 npm run test:smoke
 ```
 
-The smoke test uses only local Auth/Firestore/Functions/Storage emulators with fictional accounts. It refuses a non-demo project. It is separate from explicitly opted-in live checks. Native tests live in integration_test; workspace_device_test requires EMULATOR_WORKSPACE_TEST=true and local services reachable at 10.0.2.2. paired_timer_test runs seed on one emulator, pause on a second, then observe on the first using PAIRED_TIMER_PHASE. Never redirect these fixtures to production.
+The npm checks start their own emulators on the same ports as the local demo. Stop the demo before running them. If you already have the demo running, use `node scripts/local-demo.cjs verify` from the repository root to run the workspace smoke test against that instance. The smoke test uses fictional accounts and only accepts the `demo-focusnflow` project.
+
+Native tests live in `integration_test`. The workspace device test requires `EMULATOR_WORKSPACE_TEST=true` and local services reachable at `10.0.2.2`. The paired timer test uses `PAIRED_TIMER_PHASE` to seed on one emulator, pause on a second, and observe on the first. Never redirect these fixtures to production.
 
 The normal Android app initializes the dedicated Firebase project. `--dart-define=USE_FIREBASE_EMULATORS=true` is only for a deliberately prepared local environment and is not the release default. Do not enable billing, deploy paid services or publish private records without authorization.
 
