@@ -31,22 +31,23 @@ Billing was checked again December 3 and remains disabled on Spark. No paid plan
 
 ## Review downloads
 
+- [Presentation video — 23:11](https://drive.google.com/file/d/19kVc_Mc39N_4uShH_9ZI56CuxtPywohb/view?usp=sharing) — supplied December 9, 2026; signed-out playback and displayed duration checked. The entire recording has not been independently audited.
 - [Install-tested review APK](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Connected_Demo.apk)
 - [Live review APK for actual Google sign-in](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Live_Review.apk) — production Functions/Storage remain unavailable.
 - [PowerPoint with speaker notes](https://github.com/ozemoya/focusnflow/releases/download/review-2026-12-03/FocusNFlow_Presentation_Review.pptx)
 - [All public review release assets](https://github.com/ozemoya/focusnflow/releases/tag/review-2026-12-03)
 
-These are prerelease review files. The connected APK requires local services on the computer. Use [setup](docs/No_Billing_Demo.md) and the [recording checklist](docs/Recording_Readiness.md). The real recording and remaining checks are pending. APK hash/install scope: [Release_Verification.md](docs/Release_Verification.md).
+These are prerelease review files. The connected APK requires local services on the computer. Use [setup](docs/No_Billing_Demo.md) and the [recording checklist](docs/Recording_Readiness.md). The recording is now linked above; remaining feature and individual-evidence limits are documented in the completion matrix. APK hash/install scope: [Release_Verification.md](docs/Release_Verification.md).
 
 ## Review documents
 
-- [23-slide presentation with speaker notes](docs/FocusNFlow_Presentation_Review.pptx) · [PDF preview](docs/FocusNFlow_Presentation_Review.pdf)
+- [22-slide presentation with speaker notes](docs/FocusNFlow_Presentation_Review.pptx) · [PDF preview](docs/FocusNFlow_Presentation_Review.pdf)
 - [Questions-only Word review copy](docs/FocusNFlow_Questions_Only_Review.docx) · [PDF preview](docs/FocusNFlow_Questions_Only_Review.pdf)
 - [Technical report](docs/FocusNFlow_Technical_Report_Review.docx) · [PDF preview](docs/FocusNFlow_Technical_Report_Review.pdf)
 - [Proposal](docs/FocusNFlow_Proposal_Draft.docx), [requirements](docs/Requirements.md), [architecture](docs/Architecture.md), [plan](docs/Plan.md)
 - [Backend checks](docs/Backend_Verification.md), [helper analysis](docs/Helper_Evaluation.md), [exact evaluation JSON](docs/Planner_Evaluation.json)
 
-The deck targets a rehearsed 23-minute walkthrough; no recording or runtime is claimed. Both members must present their actual owned evidence. No peer feedback, teammate learning, signature, video link or final submission has been invented. The signed statement remains private and is not stored in this public repository.
+The supplied recording displays a 23:11 runtime. Playback access and duration are verified; full coverage, both members' individual explanations and remaining feature evidence are not inferred from the runtime. No teammate learning, signature or submission receipt is invented. The signed statement remains private and is not stored in this public repository.
 
 ## Run and verify
 
