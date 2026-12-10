@@ -42,3 +42,13 @@ Initial user changes were preserved. The OAuth JSON matched the prepared patch, 
 ## Final package verification
 
 Published source checkpoint `d4c8f79` and December 3 prerelease. Repository README, PowerPoint and both APK downloads verified without credentials; hashes matched the exact local artifacts. Final connected APK hash is recorded above. Live release hash is `bd589fd76fdbd60dbf19915f70f6cb2cf9a884ecc495d56b6761ab990cd9f187`; installation over emulator-5554 preserved the real Google session, and cold launch showed YOUR STUDY WORKSPACE. Firestore rule compilation passed and the CLI confirmed the deployed rules already match the current file. A final read-only billing check returned `billingEnabled: false`. No course submission occurred.
+
+## December 9 recording and submission update
+
+The user supplied the [presentation video](https://drive.google.com/file/d/19kVc_Mc39N_4uShH_9ZI56CuxtPywohb/view?usp=sharing). It opened and played without signing in and displayed 23:11. This establishes access and duration, not an independent audit of the full recording or individual technical understanding.
+
+The latest 22-slide PowerPoint/PDF were published with a README video link at source checkpoint 71fd6f0. Public downloads matched the local presentation files. The two APKs matched the previously tested hashes; no fresh build or device test is claimed.
+
+At the user's explicit instruction, the final Project 02 - Final #2 submission under Myles Miller's account succeeded on December 9. The fresh iCollege receipt lists the source ZIP, PowerPoint, PDF and both APKs, plus comments containing repository/video links and the local backend limitations. The receipt is saved privately under submission/final-dec09 in the original checkout. Earlier statements that no recording or submission existed are historical and superseded by this update. Eziz's separate submission is not verified.
+
+Processed Analytics funnel totals, production Functions/Storage deployment and individual evidence limitations remain as documented. Submission does not mean every rubric item is verified. Billing settings were not changed.
