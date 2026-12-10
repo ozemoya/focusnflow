@@ -14,7 +14,7 @@ A campus study organizer built with Flutter and Firebase. Myles Miller (@ozemoya
 
 ## Readiness
 
-The no-billing collaboration and connected notification workflows pass on Android. Actual Google authentication, Remote Config and a readable native crash report are verified. Analytics funnel counts and individual ownership and video items remain open; supplied peer feedback and its retest are documented. See [current completion matrix](docs/Completion_Status.md).
+The no-billing collaboration and connected notification workflows pass on Android. Google authentication, Remote Config and a readable native crash report are verified. Analytics funnel counts and individual ownership evidence remain open. The [completion matrix](docs/Completion_Status.md) records the peer feedback retest and the December 9 submission status.
 
 | Service | Actual evidence / remaining work |
 | --- | --- |
@@ -99,4 +99,4 @@ The normal Android app initializes the dedicated Firebase project. `--dart-defin
 
 The overview is made from actual installed Android captures using fictional emulator data; it is not an editable Figma file. Supporting [shared timer capture](design/native-dec02/shared-timer.png) and [profile editor capture](design/native-dec02/profile-editor.png) show connected local SDK behavior. The static overview alone is not a cloud verification result.
 
-Firebase application identifiers are public client configuration, not server credentials. Passwords, notification tokens, private keys, signed statements and student IDs must stay out of Git history. Release review builds use the existing local debug signing certificate for course installation; they are not Play Store releases. Final repository/video links, tested APK/deck access and each member's individual iCollege receipt still require verification before final delivery.
+Firebase application identifiers are public client configuration, not server credentials. Passwords, notification tokens, private keys, signed statements and student IDs must stay out of Git history. Release review builds use the existing local debug signing certificate for course installation; they are not Play Store releases. See the [December 9 verification update](docs/Completion_Status.md#december-9-recording-and-submission-update) for artifact access and individual submission status.
