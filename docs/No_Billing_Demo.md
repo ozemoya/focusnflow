@@ -4,9 +4,15 @@ This is a local demonstration of Auth, Firestore, callable Functions, two Firest
 
 The live Firebase project remains `focusnflow-myles-eziz` on Spark. The local app uses a separate named Firebase instance, `focusnflow-demo`, with project ID `demo-focusnflow`, dummy client configuration and local endpoints. It does not reuse the live app's Firebase account session. Do not enter a real password in the local demo.
 
-## Start on this OMEN
+## Start the local demo
 
-Prerequisites: Flutter 3.47.2/Dart 3.13.2, an Android emulator, Node and Java. The Functions deployment target is Node 22; these local checks use Node 24. Install dependencies from the committed locks with `flutter pub get`, `npm ci --prefix security` and `npm ci --prefix functions` if needed. Do not upgrade Firebase or Flutter to reproduce this setup.
+The local checks used Flutter 3.47.2, Dart 3.13.2, Node 24, Java and an Android emulator. The Functions deployment target is Node 22. On a fresh checkout, install dependencies from the committed locks at the repository root:
+
+```sh
+flutter pub get
+npm ci --prefix security
+npm ci --prefix functions
+```
 
 From the repository root, keep one terminal running:
 
@@ -21,10 +27,10 @@ In a second terminal:
 ```text
 node scripts/local-demo.cjs verify
 node scripts/local-demo.cjs build
-node scripts/local-demo.cjs install emulator-5556
+adb devices
 ```
 
-Use `adb devices` to choose the actual emulator ID. The installer accepts only an explicitly named Android emulator. The named output is `build/local-demo/FocusNFlow_Local_Demo.apk`, with a SHA-256 sidecar. This uses the same Android package and debug signing certificate as the review app; installation updates it without clearing its app data. To return to live Firebase, rebuild/install the normal app without `USE_FIREBASE_EMULATORS`. The separate named Firebase app keeps local and live sessions apart.
+Run `node scripts/local-demo.cjs install emulator-5556` with the actual emulator ID from `adb devices`. The named output is `build/local-demo/FocusNFlow_Local_Demo.apk`, with a SHA-256 sidecar. This uses the same Android package and debug signing certificate as the review app; installation updates it without clearing its app data. To return to live Firebase, rebuild/install the normal app without `USE_FIREBASE_EMULATORS`. The separate named Firebase app keeps local and live sessions apart.
 
 The normal demo configuration uses Android's `10.0.2.2` route to this computer. Auth, Firestore, Functions and Storage listen only on loopback ports 9099, 8185, 5001 and 9199. There is no open Internet endpoint. An APK installed on another computer needs that computer's emulators. A physical phone does not use `10.0.2.2`; this launcher intentionally targets Android emulators only.
 
