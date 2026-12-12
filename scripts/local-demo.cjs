@@ -71,7 +71,10 @@ async function main() {
     const device = process.argv[3];
     if (!/^emulator-\d+$/.test(device ?? '')) throw new Error('Specify one Android emulator, e.g. emulator-5556.');
     const input = action === 'install-connected' ? apk.replace('Local_Demo', 'Connected_Demo') : apk;
-    if (!fs.existsSync(input)) throw new Error('Run the matching build first.');
+    if (!fs.existsSync(input)) {
+      const buildAction = action === 'install-connected' ? 'build-connected' : 'build';
+      throw new Error(`APK not found at ${path.relative(root, input)}. Run node scripts/local-demo.cjs ${buildAction} first.`);
+    }
     const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT ??
       path.join(process.env.LOCALAPPDATA ?? '', 'Android/Sdk');
     const adb = path.join(sdk, 'platform-tools', process.platform === 'win32' ? 'adb.exe' : 'adb');
