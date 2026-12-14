@@ -27,7 +27,7 @@ The no-billing collaboration and connected notification workflows pass on Androi
 | Analytics | Actual discovery, join and acceptance events now received in the live Realtime console after the queued upload was resolved. Exact-step funnel and fixed validation dates configured; processed funnel totals remain pending. |
 | Crashlytics | Actual gated native development crash captured; console shows readable Kotlin/Java stack for version 1.0.1 (4). Release Dart obfuscation symbols are not claimed. |
 
-Billing was checked again December 3 and remains disabled on Spark. No paid plan or billing linkage was enabled. Production collaboration depends on the pending function deployment. The original proposal was submitted November 20; the user confirmed project approval on December 3 (original instructor message not inspected). The official assignment was reread in the user's Chrome on December 3; see [requirements and final destination](docs/Official_Requirements_Check.md).
+
 
 ## Review downloads
 
@@ -39,15 +39,7 @@ Billing was checked again December 3 and remains disabled on Spark. No paid plan
 
 These are prerelease review files. The connected APK requires local services on the computer. Use [setup](docs/No_Billing_Demo.md) and the [recording checklist](docs/Recording_Readiness.md). The recording is now linked above; remaining feature and individual-evidence limits are documented in the completion matrix. APK hash/install scope: [Release_Verification.md](docs/Release_Verification.md).
 
-## Review documents
 
-- [22-slide presentation with speaker notes](docs/FocusNFlow_Presentation_Review.pptx) · [PDF preview](docs/FocusNFlow_Presentation_Review.pdf)
-- [Questions-only Word review copy](docs/FocusNFlow_Questions_Only_Review.docx) · [PDF preview](docs/FocusNFlow_Questions_Only_Review.pdf)
-- [Technical report](docs/FocusNFlow_Technical_Report_Review.docx) · [PDF preview](docs/FocusNFlow_Technical_Report_Review.pdf)
-- [Proposal](docs/FocusNFlow_Proposal_Draft.docx), [requirements](docs/Requirements.md), [architecture](docs/Architecture.md), [plan](docs/Plan.md)
-- [Backend checks](docs/Backend_Verification.md), [helper analysis](docs/Helper_Evaluation.md), [exact evaluation JSON](docs/Planner_Evaluation.json)
-
-The supplied recording displays a 23:11 runtime. Playback access and duration are verified; full coverage, both members' individual explanations and remaining feature evidence are not inferred from the runtime. No teammate learning, signature or submission receipt is invented. The signed statement remains private and is not stored in this public repository.
 
 ## Run and verify
 
